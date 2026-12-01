@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07552f">
+<title>EducSex | CECyTEM Villa Victoria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!-- PORTADA: imagen a pantalla completa y un único acceso -->
+<section id="coverScreen" class="cover-screen">
+  <img class="cover-background" src="assets/img/portada-educsex.png" alt="Programa EducSex CECyTEM Villa Victoria">
+  <button class="cover-start" type="button" onclick="beginEducSex()">COMENZAR <i class="bi bi-arrow-right-circle-fill"></i></button>
+</section>
+
+<!-- ACCESO / REGISTRO -->
+<section id="accessScreen" class="access-screen hidden">
+  <div class="access-brand"><button class="back-cover" onclick="backToCover()"><i class="bi bi-arrow-left"></i> Portada</button><span class="institution-mark">CECyTEM <small>VILLA VICTORIA</small></span></div>
+  <div class="access-layout">
+    <div class="access-promo"><span class="eyebrow light">BIENVENIDO/A A EDUCSEX</span><h1>Aprender también es una forma de cuidarte.</h1><p>Un espacio de consulta, aprendizaje y orientación con información clara y respetuosa.</p>
+      <div class="promo-points"><span><i class="bi bi-book-half"></i> Contenidos educativos</span><span><i class="bi bi-shield-check"></i> Derechos y prevención</span><span><i class="bi bi-chat-heart"></i> Orientación anónima</span></div>
+      <div class="promo-image-slot">
+          <img
+              src="assets/img/metodos/mascota-educsex.webp"
+              alt="Mascota de EducSex"
+              class="promo-image"
+              loading="eager">
+      </div>
+    </div>
+    <div class="access-card">
+      <div class="access-tabs"><button id="tabLogin" class="active" onclick="switchAccess('login')">Usuario</button><button id="tabAdmin" onclick="switchAccess('admin')">Administrador</button><button id="tabRegister" onclick="switchAccess('register')">Crear cuenta</button></div>
+      <form id="loginForm" onsubmit="login(event)">
+        <span class="eyebrow">ACCESO PERSONAL</span><h2>Inicia sesión</h2><p class="form-intro">Ingresa con el correo y la contraseña de tu cuenta.</p>
+        <label for="loginEmail">Correo electrónico</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="nombre@correo.com">
+        <label for="loginPassword">Contraseña</label><div class="password-wrap"><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Tu contraseña"><button type="button" onclick="togglePassword('loginPassword',this)" aria-label="Mostrar contraseña"><i class="bi bi-eye"></i></button></div>
+        <div class="form-between"><label class="check-line"><input type="checkbox" id="rememberSession"> Mantener sesión</label><button type="button" class="text-action" onclick="switchAccess('recover')">¿Olvidaste tu contraseña?</button></div>
+        <button class="btn-main w-100" id="loginSubmit">Entrar a EducSex <i class="bi bi-arrow-right"></i></button><p id="loginMessage" class="form-message"></p>
+        <div class="access-separator"><span>o</span></div><button type="button" class="btn-outline w-100" onclick="switchAccess('register')">Registrarme por primera vez</button>
+      </form>
+      <form id="adminLoginForm" class="hidden" onsubmit="loginAdministrator(event)">
+        <span class="eyebrow">ACCESO RESTRINGIDO</span><h2>Administración EducSex</h2>
+        <p class="form-intro">Ingresa con el correo y la contraseña permanentes asignados a la cuenta administradora.</p>
+        <label for="adminLoginEmail">Correo del administrador</label><input id="adminLoginEmail" type="email" autocomplete="username" required placeholder="administrador@correo.com">
+        <label for="adminLoginPassword">Contraseña de administrador</label><div class="password-wrap"><input id="adminLoginPassword" type="password" autocomplete="current-password" required placeholder="Contraseña segura"><button type="button" onclick="togglePassword('adminLoginPassword',this)" aria-label="Mostrar contraseña"><i class="bi bi-eye"></i></button></div>
+        <button class="btn-main w-100" id="adminLoginSubmit">Entrar al panel administrativo <i class="bi bi-shield-lock"></i></button>
+        <p id="adminLoginMessage" class="form-message" role="status"></p>
+        <div class="notice"><i class="bi bi-info-circle"></i><div><b>Acceso protegido</b><p>Esta cuenta no se crea desde el registro público.</p></div></div>
+        <button type="button" class="text-action mt-3" onclick="switchAccess('login')"><i class="bi bi-arrow-left"></i> Volver al acceso de usuario</button>
+      </form>
+      <form id="registerForm" class="hidden" onsubmit="register(event)">
+        <span class="eyebrow">NUEVO USUARIO</span><h2>Crear cuenta</h2><p class="form-intro">Registra tu nombre, correo y contraseña para crear tu cuenta.</p>
+        <label for="registerName">Nombre completo</label><input id="registerName" required maxlength="100" autocomplete="name" placeholder="Nombre y apellidos">
+        <label for="registerEmail">Correo electrónico</label><input id="registerEmail" type="email" required autocomplete="email" placeholder="nombre@correo.com">
+        <label for="registerPassword">Contraseña (mínimo 8 caracteres)</label><input id="registerPassword" type="password" minlength="8" required autocomplete="new-password">
+        <label for="registerConfirm">Confirmar contraseña</label><input id="registerConfirm" type="password" minlength="8" required autocomplete="new-password">
+        <label class="check-line consent"><input type="checkbox" required> Acepto el aviso de privacidad y entiendo que esta plataforma es educativa.</label>
+        <button class="btn-main w-100">Crear mi cuenta <i class="bi bi-person-plus"></i></button><p id="registerMessage" class="form-message"></p>
+      </form>
+      <form id="recoverForm" class="hidden" onsubmit="recoverPassword(event)">
+        <span class="eyebrow">RECUPERACIÓN DE ACCESO</span><h2>Restablecer contraseña</h2><p class="form-intro">Escribe el correo de tu cuenta. Si está registrado, recibirás un enlace para cambiar la contraseña.</p>
+        <label for="recoverEmail">Correo electrónico</label><input id="recoverEmail" type="email" required>
+        <button class="btn-main w-100">Enviar enlace <i class="bi bi-envelope"></i></button><p id="recoverMessage" class="form-message"></p>
+        <button type="button" class="text-action mt-3" onclick="switchAccess('login')"><i class="bi bi-arrow-left"></i> Volver a iniciar sesión</button>
+      </form>
+    </div>
+  </div>
+  <footer class="access-footer">EducSex · CECyTEM Villa Victoria · Información para aprender y decidir de manera informada.</footer>
+</section>
+
+<!-- APLICACIÓN -->
+<div id="appShell" class="app-shell hidden">
+  <aside class="sidebar" id="sidebar">
+    <!-- LOGOTIPO EDUSEX -->
+<div class="side-brand">
+
+    <div class="brand-icon">
+        <img
+            src="assets/img/metodos/osito-logo.gif"
+            alt="Mascota CECyTEM"
+            class="osito-logo">
+    </div>
+
+    <div class="brand-text">
+        <b>EducSex</b>
+        <small>CECyTEM · VILLA VICTORIA</small>
+    </div>
+
+    <button class="sidebar-close" onclick="toggleSidebar()">
+        <i class="bi bi-x-lg"></i>
+    </button>
+
+</div>
+
+<!-- PERFIL DEL USUARIO -->
+<div class="user-mini">
+
+    <div class="user-avatar">
+        <img
+            src="assets/img/metodos/osito-usuario.gif"
+            alt="Mascota del usuario"
+            class="osito-usuario">
+    </div>
+
+    <div class="user-info">
+        <b id="sidebarUserName">Usuario</b>
+        <small id="sidebarUserRole">Estudiante</small>
+    </div>
+
+</div>
+    <nav class="side-nav" id="sideNav">
+      <div class="nav-label">PANEL</div>
+      <button class="nav-link active" data-view="home"><i class="bi bi-grid-1x2-fill"></i> Inicio</button>
+      <button class="nav-link" data-view="profile"><i class="bi bi-person-vcard"></i> Mi perfil</button>
+      <div class="nav-label">APRENDE Y CONOCE</div>
+      <button class="nav-link" data-view="guide"><i class="bi bi-journal-richtext"></i> Guía integral ampliada</button>
+      <button class="nav-link" data-view="about"><i class="bi bi-info-circle"></i> Acerca de EducSex</button>
+      <button class="nav-link" data-view="integral"><i class="bi bi-book-half"></i> Educación sexual integral</button>
+      <button class="nav-link" data-view="body"><i class="bi bi-person-bounding-box"></i> Anatomía y pubertad</button>
+      <button class="nav-link" data-view="reproductive"><i class="bi bi-heart-pulse"></i> Salud reproductiva</button>
+      <button class="nav-link" data-view="methods"><i class="bi bi-shield-plus"></i> Métodos anticonceptivos</button>
+      <button class="nav-link" data-view="its"><i class="bi bi-virus"></i> ITS y prevención</button>
+      <button class="nav-link" data-view="pregnancy"><i class="bi bi-calendar-heart"></i> Embarazo adolescente</button>
+      <button class="nav-link" data-view="rights"><i class="bi bi-shield-check"></i> Derechos sexuales</button>
+      <button class="nav-link" data-view="consent"><i class="bi bi-hand-thumbs-up"></i> Consentimiento y relaciones</button>
+      <button class="nav-link" data-view="violence"><i class="bi bi-shield-exclamation"></i> Prevención de violencia</button>
+      <button class="nav-link" data-view="emotional"><i class="bi bi-emoji-smile"></i> Salud emocional</button>
+      <button class="nav-link" data-view="lifeplan"><i class="bi bi-signpost-split"></i> Proyecto de vida</button>
+      <div class="nav-label">RECURSOS Y ACTIVIDADES</div>
+      <button class="nav-link" data-view="myths"><i class="bi bi-lightbulb"></i> Mitos y realidades</button>
+      <button class="nav-link" data-view="quiz"><i class="bi bi-ui-checks"></i> Evaluaciones</button>
+      <button class="nav-link" data-view="statistics"><i class="bi bi-bar-chart-line"></i> Estadísticas locales</button>
+      <button class="nav-link" data-view="centers"><i class="bi bi-geo-alt"></i> Centros de atención</button>
+      <button class="nav-link" data-view="orientation"><i class="bi bi-chat-square-heart"></i> Orientación anónima</button>
+      <button class="nav-link" data-view="survey"><i class="bi bi-clipboard-data"></i> Encuesta educativa</button>
+      <div class="nav-label admin-label hidden" id="adminNavLabel">ADMINISTRACIÓN</div>
+      <button class="nav-link admin-only hidden" data-view="admin"><i class="bi bi-speedometer2"></i> Panel administrativo</button>
+      <button class="nav-link admin-only hidden" data-view="manageSite"><i class="bi bi-pencil-square"></i> Editor general de la página</button>
+      <button class="nav-link admin-only hidden" data-view="manageFaq"><i class="bi bi-chat-square-text"></i> Preguntas del chat</button>
+      <button class="nav-link admin-only hidden" data-view="manageContent"><i class="bi bi-journal-plus"></i> Gestionar contenidos</button>
+      <button class="nav-link admin-only hidden" data-view="manageCenters"><i class="bi bi-hospital"></i> Gestionar centros</button>
+      <button class="nav-link admin-only hidden" data-view="manageStats"><i class="bi bi-graph-up-arrow"></i> Gestionar estadísticas</button>
+      <button class="nav-link admin-only hidden" data-view="manageInbox"><i class="bi bi-inbox"></i> Bandeja de orientación</button>
+      <button class="nav-link admin-only hidden" data-view="manageSurveys"><i class="bi bi-clipboard-data"></i> Respuestas de encuestas</button>
+    </nav>
+    <div class="sidebar-bottom"><button class="nav-link" onclick="logout()"><i class="bi bi-box-arrow-left"></i> Cerrar sesión</button></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><div class="topbar-left"><button class="menu-toggle" onclick="toggleSidebar()"><i class="bi bi-list"></i></button><div><small>PLATAFORMA EDUCATIVA</small><b id="pageCrumb">Inicio</b></div></div><div class="topbar-right"><span class="connection-state" id="connectionState"><i class="bi bi-cloud-check"></i> Conectando</span><button class="top-icon" onclick="showView('home')" title="Inicio"><i class="bi bi-house"></i></button><div class="top-user"><span id="topUserName">Usuario</span><i class="bi bi-person-circle"></i></div></div></header>
+
+    <div class="view-stage">
+      <!-- HOME -->
+      <section class="view active" id="view-home">
+       
+<div class="welcome-hero">
+
+    <div>
+        <span class="eyebrow">BIENVENIDO/A A EDUCSEX</span>
+
+        <h1>Información para cuidarte, decidir y construir tu futuro.</h1>
+
+        <p>
+            Explora los módulos, aprende a reconocer información confiable
+            y conoce las redes de apoyo disponibles.
+        </p>
+
+        <div class="hero-buttons">
+            <button class="btn-main" onclick="showView('integral')">
+                Comenzar a aprender
+                <i class="bi bi-arrow-right"></i>
+            </button>
+
+            <button class="btn-outline" onclick="showView('statistics')">
+                Ver datos de Villa Victoria
+            </button>
+        </div>
+    </div>
+
+    <!-- IMAGEN PRINCIPAL DE INICIO -->
+    <!-- IMAGEN PRINCIPAL DE INICIO -->
+    <div class="home-visual-slot home-inicio-image">
+        <img
+            src="assets/img/metodos/inicio.jpg"
+            alt="Imagen principal de bienvenida a EducSex"
+            class="inicio-photo"
+            loading="eager">
+    </div>
+
+</div>
+
+      <section class="admin-home-entry admin-only hidden" aria-label="Acceso a herramientas administrativas">
+        <div class="admin-home-entry-icon"><i class="bi bi-shield-lock"></i></div>
+        <div class="admin-home-entry-copy"><span class="eyebrow">CUENTA ADMINISTRADORA</span><h2>Herramientas de administración disponibles</h2><p>Estás en el inicio de EducSex. Puedes consultar la plataforma como cualquier usuario y entrar al panel administrativo cuando decidas realizar cambios.</p></div>
+        <button class="btn-main" type="button" onclick="showView('admin')">Abrir administración <i class="bi bi-arrow-right"></i></button>
+      </section>
+        <div class="home-inclusive-banner"><div class="home-inclusive-icon"><i class="bi bi-people-fill"></i></div><div><b>La educación sexual es para todas las personas</b><p>Un espacio para que mujeres y hombres aprendan sobre su cuerpo, autocuidado, consentimiento, prevención, relaciones saludables y decisiones informadas, con respeto y sin prejuicios.</p></div><button onclick="showView('methods')">Explorar métodos <i class="bi bi-arrow-right"></i></button></div><div class="section-heading"><div><span class="eyebrow">RUTA DE APRENDIZAJE</span><h2>Explora los módulos educativos</h2><p>Selecciona un tema. Cada módulo abre su propia ventana de contenido.</p></div></div>
+        <div class="module-grid" id="homeModules"></div>
+        <div class="home-lower-grid"><div class="info-card"><span class="eyebrow">CONTEXTO LOCAL</span><h3>Villa Victoria en cifras</h3><p>Consulta los datos municipales de nacimientos registrados por madres adolescentes en 2020 y 2023, junto con su interpretación.</p><button class="text-action" onclick="showView('statistics')">Consultar estadísticas <i class="bi bi-arrow-right"></i></button></div><div class="info-card pink-card"><span class="eyebrow">ORIENTACIÓN</span><h3>¿Tienes alguna duda?</h3><p>Puedes enviar una pregunta de forma anónima. No incluyas tu nombre, dirección, teléfono ni información que te identifique.</p><button class="text-action" onclick="showView('orientation')">Enviar pregunta anónima <i class="bi bi-arrow-right"></i></button></div></div>
+      <div class="home-local-health"><div><span class="eyebrow">CERCA DE TI · VILLA VICTORIA</span><h2>¿Necesitas ubicar un servicio de salud?</h2><p>Consulta hospitales, centros médicos, centros de salud y laboratorio con acceso directo a Google Maps.</p></div><button class="btn-main" onclick="showView('centers')">Ver los 5 lugares <i class="bi bi-arrow-right"></i></button></div></section>
+
+      <!-- CONTENT VIEWS -->
+       <section class="view" id="view-guide">
+            <div class="page-heading guide-heading"><span class="eyebrow">CENTRO DE APRENDIZAJE · CONTENIDO AMPLIADO</span><h1>Guía integral para cuidar tu bienestar</h1><p>Una guía clara, respetuosa y basada en información de salud pública. Explora cada tema, identifica señales de alerta y conoce cuándo acudir a personal capacitado.</p></div>
+            <div class="guide-intro-grid">
+              <article class="guide-highlight"><span>01</span><h2>Infórmate sin miedo</h2><p>Preguntar, aprender y aclarar dudas son acciones de autocuidado. No existen preguntas vergonzosas cuando se busca información responsable.</p></article>
+              <article class="guide-highlight pink"><span>02</span><h2>Decide con libertad</h2><p>Las decisiones sobre el cuerpo y la salud deben tomarse sin presión, amenazas, chantajes ni discriminación.</p></article>
+              <article class="guide-highlight lilac"><span>03</span><h2>Busca apoyo confiable</h2><p>El personal de salud, orientación escolar y personas adultas de confianza pueden ayudar a encontrar atención y protección.</p></article>
+            </div>
+            <div class="content-panel guide-section"><span class="guide-kicker">CUERPO Y AUTOCUIDADO</span><h2>1. Conocer el cuerpo y reconocer sus cambios</h2>
+              <p>La adolescencia es una etapa de desarrollo en la que pueden presentarse cambios físicos, hormonales, emocionales y sociales. El inicio, duración e intensidad varían entre personas; compararse o intentar acelerar los cambios puede generar preocupación innecesaria. Conocer la anatomía permite nombrar correctamente las partes del cuerpo, comprender su función y comunicar dudas de salud con mayor claridad.</p>
+              <div class="guide-two"><div><h3>Hábitos cotidianos</h3><ul><li>Mantener higiene corporal y genital externa con agua y productos suaves; evitar duchas vaginales y perfumes íntimos.</li><li>Usar ropa limpia y cómoda, cambiar prendas húmedas y mantener hábitos de sueño.</li><li>Observar cambios persistentes, dolor, lesiones, secreciones inusuales o molestias y solicitar valoración.</li></ul></div><div><h3>Menstruación y ciclo</h3><ul><li>El ciclo se cuenta desde el primer día de sangrado hasta el día anterior al siguiente periodo.</li><li>Registrar fechas, duración y síntomas puede ayudar a conocer patrones, sin asumir que todos los ciclos son idénticos.</li><li>Toallas, tampones, copas y ropa menstrual son opciones; la elección depende de comodidad, acceso e instrucciones de higiene.</li></ul></div></div>
+              <p class="guide-note"><b>Recuerda:</b> el sangrado menstrual no es suciedad ni motivo de vergüenza. Dolor intenso, sangrado muy abundante, desmayos o cambios preocupantes merecen atención profesional.</p>
+            </div>
+            <div class="content-panel guide-section"><span class="guide-kicker">PREVENCIÓN Y SALUD</span><h2>2. Prevención combinada: embarazos e ITS</h2>
+              <p>La prevención es más efectiva cuando combina información, acceso a servicios, decisiones voluntarias y métodos adecuados a las necesidades de cada persona. Ningún recurso digital puede elegir un método por alguien ni sustituir una consulta individual.</p>
+              <div class="guide-two"><div><h3>Anticoncepción</h3><ul><li>Los métodos de barrera, hormonales, intrauterinos, de emergencia y permanentes tienen mecanismos, duración y condiciones de uso diferentes.</li><li>La eficacia depende del método y del uso correcto; pregunta por efectos secundarios, contraindicaciones, continuidad y posibilidad de cambiarlo.</li><li>La anticoncepción de emergencia es una opción para situaciones específicas y debe utilizarse cuanto antes según el método disponible y la orientación sanitaria.</li></ul></div><div><h3>Infecciones de transmisión sexual</h3><ul><li>Algunas ITS no producen síntomas; una persona puede necesitar pruebas aunque se sienta bien.</li><li>El preservativo, las pruebas, la vacunación disponible —como VPH y hepatitis B— y el tratamiento oportuno forman parte de la prevención.</li><li>No compartas agujas ni objetos que puedan tener sangre. Sigue las indicaciones de los servicios de salud.</li></ul></div></div>
+              <p class="guide-note"><b>Dato clave:</b> la mayoría de los métodos anticonceptivos no protege contra ITS. El preservativo ayuda a reducir el riesgo de muchas infecciones y también contribuye a prevenir embarazos.</p>
+            </div>
+            <div class="content-panel guide-section"><span class="guide-kicker">RELACIONES Y DERECHOS</span><h2>3. Consentimiento, límites y relaciones saludables</h2>
+              <p>El consentimiento es una decisión libre, informada, específica y reversible. Debe existir en cada situación; una respuesta anterior, una relación de pareja, la forma de vestir o el silencio no equivalen a consentimiento. Cualquier persona puede cambiar de opinión y detener una interacción.</p>
+              <div class="guide-four"><article><b>Libre</b><p>Sin amenazas, presión, chantaje, miedo ni manipulación.</p></article><article><b>Informado</b><p>Con comprensión de lo que se acepta y sus posibles implicaciones.</p></article><article><b>Específico</b><p>Aceptar una actividad no significa aceptar todas las demás.</p></article><article><b>Reversible</b><p>Puede retirarse en cualquier momento, incluso si ya había comenzado.</p></article></div>
+              <h3>Señales de un vínculo respetuoso</h3><p>Existe comunicación, confianza, privacidad, apoyo mutuo y libertad para conservar amistades, intereses y metas. El control del teléfono, aislamiento, amenazas, humillaciones, difusión de imágenes íntimas o presión para realizar actividades no deseadas son señales de alerta.</p>
+            </div>
+            <div class="content-panel guide-section"><span class="guide-kicker">ENTORNO DIGITAL</span><h2>4. Privacidad, sextorsión y seguridad en internet</h2>
+              <p>La convivencia digital también requiere respeto. Antes de compartir información, fotografías o ubicación, piensa quién podría verla, guardarla o reenviarla. La difusión de imágenes íntimas sin consentimiento puede causar daño y constituir una conducta sancionable según las leyes aplicables.</p>
+              <ul><li>No compartas contraseñas, códigos de verificación, ubicación en tiempo real ni datos personales con desconocidos.</li><li>Desconfía de amenazas que exigen dinero, imágenes o favores a cambio de no publicar información: conserva evidencias y busca ayuda.</li><li>Configura privacidad, bloquea y reporta cuentas agresoras. No reenvíes contenido íntimo de otras personas.</li><li>Si una imagen tuya se difundió, no es tu culpa. Pide apoyo a una persona adulta de confianza y a las autoridades o servicios especializados.</li></ul>
+            </div>
+            <div class="content-panel guide-section"><span class="guide-kicker">BIENESTAR Y PROYECTO DE VIDA</span><h2>5. Emociones, decisiones y metas personales</h2>
+              <p>La salud integral incluye bienestar físico, emocional y social. Es normal experimentar dudas, cambios de ánimo y presión de grupo; identificar emociones ayuda a reconocer necesidades y elegir respuestas seguras. Dormir, alimentarse de forma suficiente, realizar actividad física, mantener vínculos respetuosos y pedir ayuda son prácticas de cuidado.</p>
+              <div class="guide-two"><div><h3>Decidir con información</h3><ol><li>Define qué situación necesitas resolver.</li><li>Identifica opciones y posibles consecuencias.</li><li>Consulta fuentes confiables y personas capacitadas.</li><li>Elige sin presión y revisa si la decisión te protege.</li></ol></div><div><h3>Construir metas</h3><p>Un proyecto de vida puede incluir estudios, trabajo, relaciones, salud, creatividad y participación comunitaria. Las metas pueden ajustarse con el tiempo; pedir apoyo no significa fracasar.</p></div></div>
+            </div>
+            <div class="content-panel guide-section"><span class="guide-kicker">CUÁNDO PEDIR AYUDA</span><h2>6. Ruta de apoyo y atención</h2>
+              <p>Busca orientación de personal de salud ante dudas sobre anticoncepción, pruebas de ITS, dolor, cambios persistentes, efectos secundarios o posible embarazo. Si existe violencia, coerción, abuso, amenazas o peligro inmediato, prioriza llegar a un lugar seguro y contactar a una persona adulta confiable, servicios de emergencia o instituciones de protección.</p>
+              <div class="guide-four"><article><b>Centro de salud</b><p>Para orientación, prevención, pruebas, vacunación y atención clínica.</p></article><article><b>Orientación escolar</b><p>Para acompañamiento, canalización y apoyo dentro del plantel.</p></article><article><b>Persona de confianza</b><p>Para no enfrentar sola o solo una situación difícil.</p></article><article><b>Emergencias</b><p>Si hay peligro inmediato, solicita ayuda urgente en tu localidad.</p></article></div>
+              <p class="guide-note"><b>Alcance de EducSex:</b> esta plataforma es educativa. No diagnostica, no prescribe tratamientos, no sustituye atención médica, psicológica, legal ni de emergencia.</p>
+            </div>
+          </section>
+
+
+      <section class="view" id="view-about"><div class="page-heading"><span class="eyebrow">IDENTIDAD INSTITUCIONAL</span><h1>Acerca de EducSex Villa Victoria</h1><p>Proyecto Escolar Comunitario para acercar información, prevención y orientación a adolescentes y jóvenes.</p></div><div class="content-panel"><h2>Descripción del proyecto</h2><p>EducSex es una plataforma web educativa diseñada para organizar y presentar información relacionada con la educación sexual integral y la prevención del embarazo adolescente. Su propósito es facilitar que las y los estudiantes consulten contenidos comprensibles, reconozcan sus derechos, fortalezcan habilidades para tomar decisiones informadas y conozcan redes de apoyo cercanas.</p><p>La plataforma reúne módulos de aprendizaje, evaluaciones, mitos y realidades, estadísticas municipales, directorio de servicios de salud y un canal de orientación anónima. También incorpora un sistema de usuarios con perfiles diferenciados y herramientas administrativas para actualizar contenidos y registros.</p><h3>Propósito general</h3><p>Desarrollar un sitio web interactivo que brinde orientación y redes de apoyo sobre embarazo adolescente y educación sexual integral, mediante contenidos confiables, actividades de aprendizaje y un canal de comunicación anónimo.</p><h3>Objetivos específicos</h3><ul><li>Difundir información educativa sobre salud sexual y reproductiva.</li><li>Explicar factores asociados al embarazo adolescente y sus posibles repercusiones sin estigmatizar.</li><li>Promover derechos, consentimiento, igualdad y relaciones libres de violencia.</li><li>Presentar estadísticas municipales con fuente, año y límites de interpretación.</li><li>Facilitar la localización de servicios de atención previamente verificados.</li><li>Evaluar conocimientos mediante cuestionarios y retroalimentación.</li><li>Permitir que personal autorizado administre contenidos, centros, estadísticas y recursos.</li></ul><h3>Alcances y limitaciones</h3><p>EducSex proporciona información general y orientación educativa. No realiza diagnósticos, no prescribe medicamentos, no sustituye consultas médicas, psicológicas o legales y no es un servicio de emergencia. La atención de casos personales debe canalizarse con profesionales e instituciones competentes. Las estadísticas se presentan con el periodo y la fuente disponible, no como una explicación causal.</p></div><div class="content-panel"><h2>Principios de la plataforma</h2><div class="principle-grid"><div><b>Respeto</b><p>Reconoce la dignidad y las decisiones de cada persona.</p></div><div><b>Información confiable</b><p>Prioriza fuentes institucionales y evidencia verificable.</p></div><div><b>Privacidad</b><p>Solicita únicamente los datos necesarios para cada función.</p></div><div><b>Inclusión</b><p>Evita prejuicios, estereotipos y discriminación.</p></div></div></div></section>
+      
+      <section class="view" id="view-integral">
+
+          <div class="page-heading">
+              <span class="eyebrow">MÓDULO 01 · BASES</span>
+              <h1>Educación sexual integral</h1>
+              <p>Un proceso educativo continuo que integra cuerpo, emociones, relaciones, derechos y contexto social.</p>
+          </div>
+
+          <div class="content-panel">
+
+              <h2>¿Qué es?</h2>
+
+              <p>La educación sexual integral es un proceso formativo que ofrece conocimientos científicos y apropiados para cada etapa de desarrollo. No se limita a explicar la reproducción o los órganos sexuales: también permite comprender la identidad, la autoestima, la afectividad, la igualdad, el consentimiento, la prevención de riesgos y el ejercicio de los derechos humanos.</p>
+
+              <p>Su finalidad es que las personas cuenten con herramientas para comprender los cambios de su cuerpo, reconocer emociones, comunicarse de manera respetuosa, identificar situaciones de riesgo y tomar decisiones informadas sobre su bienestar.</p>
+
+              <!-- IMAGEN DE EDUCACIÓN SEXUAL INTEGRAL -->
+              <div class="education-image-container">
+                  <img
+                      src="assets/img/metodos/educacion.jpg"
+                      alt="Educación sexual integral"
+                      class="education-image"
+                      loading="lazy">
+              </div>
+
+              <h3>Dimensiones de la sexualidad</h3>
+
+              <div class="four-grid">
+                  <article>
+                      <b>Biológica</b>
+                      <p>Anatomía, fisiología, pubertad, reproducción, cambios hormonales y cuidado de la salud.</p>
+                  </article>
+
+                  <article>
+                      <b>Psicológica</b>
+                      <p>Autoestima, emociones, identidad, autoconocimiento, imagen corporal y toma de decisiones.</p>
+                  </article>
+
+                  <article>
+                      <b>Social y cultural</b>
+                      <p>Familia, comunidad, relaciones, normas sociales, diversidad e igualdad.</p>
+                  </article>
+
+                  <article>
+                      <b>Ética y derechos</b>
+                      <p>Respeto, autonomía, consentimiento, privacidad, responsabilidad y no discriminación.</p>
+                  </article>
+              </div>
+
+              <h3>¿Por qué es importante en la adolescencia?</h3>
+
+              <p>Durante la adolescencia ocurren transformaciones físicas, emocionales y sociales. Contar con información adecuada permite resolver dudas sin depender de rumores, reconocer la presión de grupo, establecer límites personales y saber cuándo solicitar ayuda. La educación integral también favorece la comunicación entre estudiantes, familias, docentes y servicios de salud.</p>
+
+              <h3>Competencias que fortalece</h3>
+
+              <ul>
+                  <li>Pensamiento crítico para valorar fuentes de información.</li>
+                  <li>Comunicación asertiva para expresar dudas y límites.</li>
+                  <li>Autocuidado y reconocimiento de señales que requieren atención.</li>
+                  <li>Respeto a la diversidad y rechazo de la discriminación.</li>
+                  <li>Identificación de redes de apoyo y servicios confiables.</li>
+              </ul>
+
+          </div>
+      </section>
+
+
+      
+      <section class="view" id="view-body">
+
+          <div class="page-heading">
+              <span class="eyebrow">MÓDULO 02 · CONOCIMIENTO DEL CUERPO</span>
+              <h1>Anatomía, cambios y pubertad</h1>
+              <p>Conocer el cuerpo ayuda a identificar cambios normales, practicar el autocuidado y reconocer cuándo buscar orientación.</p>
+          </div>
+
+          <div class="content-panel">
+
+              <h2>La pubertad</h2>
+
+              <p>La pubertad es el proceso biológico en el que el organismo madura y desarrolla características sexuales secundarias. Está relacionado con cambios hormonales y ocurre a ritmos distintos. La edad de inicio, la duración y la intensidad de los cambios pueden variar entre personas, por lo que no es adecuado comparar el propio desarrollo con el de otras personas.</p>
+
+              <h3>Cambios físicos frecuentes</h3>
+
+              <ul>
+                  <li>Crecimiento acelerado y cambios en la composición corporal.</li>
+                  <li>Aparición de vello en axilas y región púbica.</li>
+                  <li>Cambios en la piel y mayor sudoración.</li>
+                  <li>Desarrollo de mamas y cambios en la distribución de grasa corporal.</li>
+                  <li>Crecimiento de genitales, cambios en la voz y aumento de masa muscular, según el desarrollo individual.</li>
+                  <li>Inicio de la menstruación o de las primeras eyaculaciones.</li>
+              </ul>
+
+              <h3>Cambios emocionales y sociales</h3>
+
+              <p>Puede aumentar la necesidad de autonomía, cambiar la forma de relacionarse con amistades y familiares, aparecer nuevas inquietudes sobre identidad y afectividad y presentarse emociones intensas. Hablar con personas de confianza y recibir información sin burlas ni juicios facilita esta etapa.</p>
+
+              <h3>Higiene y autocuidado</h3>
+
+              <p>El autocuidado incluye higiene cotidiana, descanso suficiente, alimentación variada, actividad física, cuidado de la piel y atención a señales corporales. No se recomiendan duchas vaginales ni productos perfumados en mucosas, porque pueden causar irritación. Ante dolor intenso, sangrado inusual, lesiones o cambios que preocupen, es importante consultar a personal de salud.</p>
+
+          </div>
+
+          <!-- IMAGEN DE ANATOMÍA Y PUBERTAD -->
+          <div class="body-image-container">
+              <img
+                  src="assets/img/metodos/anatomia.jpg"
+                  alt="Ilustración educativa sobre anatomía, cambios físicos y pubertad"
+                  class="body-image"
+                  loading="lazy">
+          </div>
+
+      </section>
+
+      <section class="view" id="view-reproductive"><div class="page-heading"><span class="eyebrow">MÓDULO 03 · SALUD</span><h1>Salud sexual y reproductiva</h1><p>Bienestar físico, mental y social relacionado con la sexualidad y la reproducción, no solamente ausencia de enfermedad.</p></div><div class="content-panel"><h2>¿Qué comprende?</h2><p>La salud sexual y reproductiva incluye la posibilidad de recibir información, prevención, orientación y servicios adecuados, sin discriminación, coerción ni violencia. Considera el bienestar corporal, emocional y social, así como el respeto a la autonomía y la privacidad.</p><h3>Autocuidado y atención preventiva</h3><ul><li>Conocer los cambios del cuerpo y consultar dudas con personal capacitado.</li><li>Solicitar información sobre anticoncepción y prevención de infecciones.</li><li>Conocer las vacunas recomendadas según edad y esquema de salud.</li><li>Acudir a valoración ante síntomas, dolor o situaciones de riesgo.</li><li>Reconocer que la atención debe brindarse con respeto y confidencialidad conforme a la normatividad aplicable.</li></ul><h3>Servicios que pueden formar parte de la atención</h3><p>Orientación sobre métodos anticonceptivos, pruebas de detección de ITS, atención ginecológica o urológica, atención prenatal, vacunación, apoyo psicológico y prevención de violencia. La disponibilidad varía por unidad médica y debe verificarse directamente.</p></div></section>
+
+      <section class="view" id="view-methods"><div class="page-heading"><span class="eyebrow">MÓDULO 04 · PREVENCIÓN DEL EMBARAZO</span><h1>Métodos anticonceptivos</h1><p>Conoce las principales categorías y sus características. La elección debe ser informada, voluntaria y acompañada por orientación profesional.</p></div><div class="update-information-note"><i class="bi bi-arrow-repeat"></i><div><b>Información que debe mantenerse actualizada</b><p>El contenido se elaboró con información consultada en páginas confiables y materiales de investigación. Los servicios, recomendaciones y datos pueden cambiar; verifica la información vigente con personal de salud antes de tomar decisiones.</p></div></div><div class="notice"><i class="bi bi-info-circle"></i><div><b>Información importante</b><p>La eficacia depende del método y del uso correcto. No todos los métodos previenen infecciones de transmisión sexual. No se indica un método individual desde esta plataforma.</p></div></div>
+        <div class="method-gender-banner"><div class="gender-icon"><i class="bi bi-people-fill"></i></div><div><b>La anticoncepción es una responsabilidad compartida</b><p>Los hombres también participan: pueden usar preservativo externo, informarse sobre vasectomía, hablar de prevención sin presionar, respetar decisiones y acompañar consultas si así se desea. Las mujeres y personas con capacidad de embarazo tienen derecho a elegir sin coerción. Ningún método debe imponerse.</p></div></div>
+        <div class="method-visual-guide"><div><span class="eyebrow">GUÍA VISUAL INTERACTIVA</span><h2>Conoce tus opciones y decide con información</h2><p>Hay métodos que puede utilizar cualquier persona, otros que requieren un cuerpo con útero y algunos que actúan desde el aparato reproductor masculino. La elección siempre debe ser voluntaria y acompañada por orientación profesional.</p><div class="method-audience-legend"><span>Mujeres y personas con útero</span><span>Hombres y personas con pene</span><span>Opciones compartidas</span></div></div><div class="method-visual-slot method-hero-image"><div class="user-image-empty"><img class="method-photo" src="assets/img/metodos/guia-general.jpg" alt="Guía general de métodos anticonceptivos" loading="lazy" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()"><i class="bi bi-image"></i><b>ESPACIO PARA IMAGEN GENERAL</b><small>assets/img/metodos/guia-general.jpg</small></div><small>Imagen general de métodos anticonceptivos</small></div></div>
+        
+        <div class="method-cards">
+          
+<!-- =====================================================
+     1. PRESERVATIVO EXTERNO
+===================================================== -->
+<article class="method-card" data-audience="shared">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/preservativo-externo.jpg" alt="Preservativo externo" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Preservativo externo</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">BARRERA</span>
+<h2>Preservativo externo</h2>
+<p>Es una funda delgada que se coloca sobre el pene antes del contacto sexual. Actúa como barrera para evitar que el semen entre en la vagina y reduce el contacto con fluidos sexuales. Debe utilizarse desde el inicio hasta el final de cada relación y cambiarse en cada uso.</p>
+<h3>Aspectos importantes</h3>
+<ul>
+<li>Revisar fecha de caducidad y empaque antes de usar.</li>
+<li>Usar lubricantes compatibles con el material del preservativo.</li>
+<li>No utilizar dos preservativos al mismo tiempo.</li>
+<li>Puede ayudar a reducir el riesgo de muchas ITS y de embarazo.</li>
+</ul>
+<p class="method-note">No protege al 100% y su eficacia depende del uso correcto y constante.</p>
+<div class="method-extra">
+<h3>Cómo funciona y uso responsable</h3>
+<p>Forma una barrera física que evita el contacto del semen con la vagina. Colócalo antes de cualquier contacto genital, revisa el empaque, abre sin objetos cortantes, pellizca la punta, desenrolla hasta la base y sujeta al retirarlo. Usa uno nuevo en cada relación y lubricante compatible. No reutilices ni combines dos condones.</p>
+<div class="method-alert"><b>Beneficios, límites y protección:</b> Es el principal método anticonceptivo que también reduce el riesgo de muchas ITS, incluido el VIH. La protección depende del uso correcto desde el inicio hasta el final. Si se rompe o se desliza, consulta cuanto antes por anticoncepción de emergencia y valoración de ITS.</div>
+</div>
+</div>
+</article>
+
+<!-- =====================================================
+     2. PRESERVATIVO INTERNO
+===================================================== -->
+<article class="method-card" data-audience="women">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/preservativo-interno.jpg" alt="Preservativo interno" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Preservativo interno</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">BARRERA</span>
+<h2>Preservativo interno</h2>
+<p>Es una funda flexible que se introduce en la vagina antes del contacto sexual. Cubre parte de la zona genital y crea una barrera física que ayuda a impedir el paso de los espermatozoides.</p>
+<h3>Aspectos importantes</h3>
+<ul>
+<li>Debe colocarse siguiendo las instrucciones del empaque.</li>
+<li>No se debe usar simultáneamente con preservativo externo.</li>
+<li>Es de un solo uso.</li>
+<li>Puede reducir el riesgo de embarazo y de algunas ITS.</li>
+</ul>
+<p class="method-note">Solicita orientación si tienes dudas sobre su colocación o disponibilidad.</p>
+<div class="method-extra">
+<h3>Colocación y cuidados</h3>
+<p>Tiene un anillo interno que ayuda a mantenerlo en su sitio y otro externo que queda fuera. Se introduce antes de la relación siguiendo las instrucciones del empaque. Comprueba que el pene entre dentro del preservativo y no entre el preservativo y la pared vaginal. Es de un solo uso.</p>
+<div class="method-alert"><b>Beneficios, límites y protección:</b> Puede ser una opción cuando la persona prefiere controlar la colocación. No debe usarse al mismo tiempo que el condón externo porque la fricción puede provocar desplazamiento o rotura. Reduce el riesgo de muchas ITS, aunque no lo elimina.</div>
+</div>
+</div>
+</article>
+
+<!-- =====================================================
+     3. PÍLDORAS ANTICONCEPTIVAS
+===================================================== -->
+<article class="method-card" data-audience="women">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/pildoras-anticonceptivas.jpg" alt="Píldoras anticonceptivas" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Píldoras anticonceptivas</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">HORMONAL</span>
+<h2>Píldoras anticonceptivas</h2>
+<p>Son medicamentos hormonales que se toman de acuerdo con un esquema específico. Según su composición, pueden inhibir la ovulación y producir cambios en el moco cervical. Existen formulaciones combinadas y de solo progestina.</p>
+<h3>Aspectos importantes</h3>
+<ul>
+<li>La toma debe seguir las indicaciones del personal de salud y del producto.</li>
+<li>Los olvidos pueden disminuir la protección.</li>
+<li>Algunos medicamentos pueden interactuar con anticonceptivos hormonales.</li>
+<li>No protegen contra ITS.</li>
+</ul>
+<p class="method-note">No deben iniciarse ni modificarse sin orientación profesional.</p>
+<div class="method-extra">
+<h3>Tipos, constancia y seguimiento</h3>
+<p>Existen píldoras combinadas (estrógeno y progestágeno) y píldoras de solo progestágeno. Se toman por vía oral siguiendo el esquema del envase y la indicación clínica. Si hay olvidos, vómitos, diarrea o se inicia otro medicamento, pregunta qué hacer; las instrucciones cambian según la formulación.</p>
+<div class="method-alert"><b>Beneficios, límites y protección:</b> Pueden ayudar a regular el sangrado y disminuir cólicos en algunas personas. No protegen contra ITS. La elegibilidad depende de antecedentes y condiciones de salud; no compartas píldoras ni cambies dosis por recomendación de amistades.</div>
+</div>
+</div>
+</article>
+
+<!-- =====================================================
+     4. INYECCIÓN ANTICONCEPTIVA
+===================================================== -->
+<article class="method-card" data-audience="women">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/inyeccion-anticonceptiva.jpg" alt="Inyección anticonceptiva" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Inyección anticonceptiva</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">HORMONAL</span>
+<h2>Inyección anticonceptiva</h2>
+<p>Es un método hormonal administrado mediante una inyección en intervalos definidos, que varían según el producto. Puede inhibir la ovulación y modificar el moco cervical.</p>
+<h3>Aspectos importantes</h3>
+<ul>
+<li>Requiere aplicación en el calendario indicado.</li>
+<li>Puede producir cambios en el sangrado menstrual.</li>
+<li>El personal de salud debe explicar beneficios, efectos y contraindicaciones.</li>
+<li>No protege contra ITS.</li>
+</ul>
+<div class="method-extra">
+<h3>Intervalo de aplicación y cambios posibles</h3>
+<p>Hay presentaciones mensuales y de aplicación cada dos o tres meses, según el producto. La fecha de la siguiente dosis es importante para mantener la protección. El personal de salud debe indicar el calendario exacto y qué hacer si se retrasa.</p>
+<div class="method-alert"><b>Beneficios, límites y protección:</b> Puede causar sangrado irregular, cambios en la menstruación, dolor de cabeza u otros efectos. En algunas presentaciones el retorno de la ovulación puede tardar meses después de suspenderla. No protege contra ITS.</div>
+</div>
+</div>
+</article>
+
+<!-- =====================================================
+     5. IMPLANTE SUBDÉRMICO
+===================================================== -->
+<article class="method-card" data-audience="women">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/implante-subdermico.jpg" alt="Implante subdérmico" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Implante subdérmico</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">HORMONAL DE LARGA DURACIÓN</span>
+<h2>Implante subdérmico</h2>
+<p>Es una pequeña varilla flexible que personal capacitado coloca debajo de la piel del brazo. Libera progestina y previene el embarazo durante un periodo que depende del producto autorizado.</p>
+<h3>Aspectos importantes</h3>
+<ul>
+<li>La colocación y retiro deben realizarlos profesionales capacitados.</li>
+<li>Puede modificar el patrón de sangrado.</li>
+<li>Es reversible: la fertilidad suele recuperarse tras retirarlo.</li>
+<li>No protege contra ITS.</li>
+</ul>
+<div class="method-extra">
+<h3>Duración, colocación y retiro</h3>
+<p>Una o más varillas pequeñas se colocan bajo la piel del brazo mediante un procedimiento breve realizado por personal capacitado. Libera progestágeno de manera continua. La duración autorizada depende del modelo y del país; revisa la fecha de retiro en tu tarjeta o expediente.</p>
+<div class="method-alert"><b>Beneficios, límites y protección:</b> Es reversible y de larga duración: no requiere recordar una toma diaria. El sangrado puede volverse irregular, más ligero o ausente. Algunos medicamentos pueden reducir su eficacia; informa al profesional qué tomas. No protege contra ITS.</div>
+</div>
+</div>
+</article>
+
+<!-- =====================================================
+     6. PARCHE ANTICONCEPTIVO
+===================================================== -->
+<article class="method-card" data-audience="women">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/parche-anticonceptivo.jpg" alt="Parche anticonceptivo" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Parche anticonceptivo</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">HORMONAL</span>
+<h2>Parche anticonceptivo</h2>
+<p>Es un parche que se coloca sobre la piel y libera hormonas a través de ella. Se utiliza de acuerdo con un esquema de cambio y descanso que debe explicarse en la consulta.</p>
+<h3>Aspectos importantes</h3>
+<ul>
+<li>Debe mantenerse adherido y cambiarse en los días indicados.</li>
+<li>La eficacia puede verse afectada si se despega o se utiliza incorrectamente.</li>
+<li>Se deben revisar las condiciones médicas que pueden limitar su uso.</li>
+<li>No protege contra ITS.</li>
+</ul>
+<div class="method-extra">
+<h3>Uso semanal y cuidado de la piel</h3>
+<p>Libera hormonas a través de la piel. Se cambia según el esquema indicado, habitualmente semanal durante tres semanas con una semana sin parche, aunque debes seguir el producto prescrito. Colócalo en una zona limpia y seca, y revisa que permanezca adherido.</p>
+<div class="method-alert"><b>Beneficios, límites y protección:</b> Los vómitos o diarrea no afectan su absorción como ocurre con algunas píldoras. Puede provocar irritación, molestias mamarias o sangrado irregular. No es adecuado para todas las personas, especialmente ante ciertos factores de riesgo; requiere valoración. No protege contra ITS.</div>
+</div>
+</div>
+</article>
+
+<!-- =====================================================
+     7. DIU DE COBRE
+===================================================== -->
+<article class="method-card" data-audience="women">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/dispositivo-intrauterino-de-cobre.jpg" alt="Dispositivo intrauterino de cobre" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Dispositivo intrauterino de cobre</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">INTRAUTERINO NO HORMONAL</span>
+<h2>Dispositivo intrauterino de cobre</h2>
+<p>Es un dispositivo pequeño que personal capacitado coloca dentro del útero. El cobre afecta la movilidad y función de los espermatozoides y evita la fecundación. Su duración depende del modelo.</p>
+<h3>Aspectos importantes</h3>
+<ul>
+<li>La colocación y retiro son procedimientos clínicos.</li>
+<li>Puede aumentar el sangrado o los cólicos en algunas personas.</li>
+<li>Es reversible.</li>
+<li>No protege contra ITS.</li>
+</ul>
+<div class="method-extra">
+<h3>Larga duración sin hormonas</h3>
+<p>El DIU de cobre es un pequeño dispositivo que coloca personal capacitado dentro del útero. El cobre altera la movilidad y función de los espermatozoides. Según el modelo puede ofrecer protección durante varios años (la OMS señala entre 10 y 12 años para algunos productos).</p>
+<div class="method-alert"><b>Beneficios, límites y protección:</b> No requiere recordar tomas y la fertilidad se recupera al retirarlo. Puede aumentar cólicos o sangrado, sobre todo al inicio. También puede utilizarse como anticoncepción de emergencia dentro de los cinco días posteriores a una relación sin protección, con valoración clínica. No protege contra ITS.</div>
+</div>
+</div>
+</article>
+
+<!-- =====================================================
+     8. DIU HORMONAL
+===================================================== -->
+<article class="method-card" data-audience="women">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/dispositivo-intrauterino-hormonal.jpg" alt="Dispositivo intrauterino hormonal" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Dispositivo intrauterino hormonal</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">INTRAUTERINO HORMONAL</span>
+<h2>Dispositivo intrauterino hormonal</h2>
+<p>Es un dispositivo colocado en el útero que libera una hormona progestina. Espesa el moco cervical y produce cambios que dificultan la fecundación. Su duración depende del producto.</p>
+<h3>Aspectos importantes</h3>
+<ul>
+<li>Requiere colocación y retiro por personal capacitado.</li>
+<li>Puede disminuir el sangrado menstrual o modificarlo.</li>
+<li>Es reversible.</li>
+<li>No protege contra ITS.</li>
+</ul>
+<div class="method-extra">
+<h3>Acción local y duración</h3>
+<p>Libera levonorgestrel dentro del útero, espesa el moco cervical y dificulta el paso de los espermatozoides. La duración depende del dispositivo: la OMS describe modelos de 3 a 8 años. La colocación y extracción deben ser realizadas por personal capacitado.</p>
+<div class="method-alert"><b>Beneficios, límites y protección:</b> Puede disminuir el sangrado menstrual y los cólicos; al inicio puede haber manchado irregular. Es reversible y de larga duración. No protege contra ITS, por lo que puede combinarse con preservativo cuando exista riesgo.</div>
+</div>
+</div>
+</article>
+
+<!-- =====================================================
+     9. ANTICONCEPCIÓN DE EMERGENCIA
+===================================================== -->
+<article class="method-card" data-audience="shared">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/anticoncepcion-de-emergencia.jpg" alt="Anticoncepción de emergencia" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Anticoncepción de emergencia</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">EMERGENCIA</span>
+<h2>Anticoncepción de emergencia</h2>
+<p>Se utiliza después de una relación sexual sin protección o cuando falla el método anticonceptivo. Algunas opciones actúan retrasando o evitando la ovulación. La opción y el tiempo de uso dependen del método disponible.</p>
+<h3>Aspectos importantes</h3>
+<ul>
+<li>Debe solicitarse orientación cuanto antes.</li>
+<li>No interrumpe un embarazo ya establecido.</li>
+<li>No sustituye un método anticonceptivo regular.</li>
+<li>No protege contra ITS.</li>
+</ul>
+<div class="method-extra">
+<h3>Actuar pronto y elegir la opción adecuada</h3>
+<p>Puede utilizarse después de una relación sin protección, una falla del condón, olvidos de anticonceptivos o violencia sexual. Hay píldoras con levonorgestrel o ulipristal y el DIU de cobre. La OMS recomienda utilizarla lo antes posible y hasta cinco días, según el método; el DIU de cobre es la opción más eficaz.</p>
+<div class="method-alert"><b>Beneficios, límites y protección:</b> No es abortiva ni interrumpe un embarazo establecido. No protege frente a ITS ni sustituye un método regular. Si hubo agresión sexual, busca atención integral urgente, incluyendo prevención de ITS y apoyo emocional.</div>
+</div>
+</div>
+</article>
+
+<!-- =====================================================
+     10. VASECTOMÍA Y OCLUSIÓN TUBARIA
+===================================================== -->
+<article class="method-card" data-audience="men">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/vasectomia-y-oclusion-tubaria.jpg" alt="Vasectomía y oclusión tubaria" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Vasectomía y oclusión tubaria</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">QUIRÚRGICO / PERMANENTE</span>
+<h2>Vasectomía y oclusión tubaria</h2>
+<p>Son procedimientos destinados a evitar embarazos de forma permanente. La vasectomía bloquea el paso de espermatozoides y la oclusión tubaria impide el encuentro entre óvulo y espermatozoide.</p>
+<h3>Aspectos importantes</h3>
+<ul>
+<li>Requieren consejería y decisión voluntaria.</li>
+<li>Se consideran permanentes; la reversión no está garantizada.</li>
+<li>La vasectomía no es efectiva inmediatamente: se necesita seguimiento clínico.</li>
+<li>No protegen contra ITS.</li>
+</ul>
+<div class="method-extra">
+<h3>Decisión informada y carácter permanente</h3>
+<p>La vasectomía bloquea los conductos deferentes para que los espermatozoides no formen parte del semen. La oclusión tubaria bloquea o corta las trompas uterinas. Son procedimientos quirúrgicos pensados como permanentes y requieren consentimiento informado sin presión.</p>
+<div class="method-alert"><b>Beneficios, límites y protección:</b> La vasectomía no protege de inmediato: se necesita una prueba de semen de seguimiento y utilizar otro método hasta que el personal confirme el resultado. No afecta la erección ni elimina la producción de testosterona. Ninguno protege contra ITS.</div>
+</div>
+</div>
+</article>
+
+<!-- =====================================================
+     11. MÉTODOS DE CONOCIMIENTO DE LA FERTILIDAD
+===================================================== -->
+<article class="method-card" data-audience="shared">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/metodos-de-conocimiento-de-la-fertilidad.jpg" alt="Métodos de conocimiento de la fertilidad" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Métodos de conocimiento de la fertilidad</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">CONDUCTUAL</span>
+<h2>Métodos de conocimiento de la fertilidad</h2>
+<p>Consisten en observar señales del ciclo menstrual, como cambios en el moco cervical o temperatura basal, para estimar días fértiles. Requieren aprendizaje, registro y ciclos que permitan interpretar las señales.</p>
+<h3>Aspectos importantes</h3>
+<ul>
+<li>La eficacia depende del seguimiento correcto y de la regularidad de los ciclos.</li>
+<li>Los ciclos pueden variar y la ovulación no ocurre siempre el mismo día.</li>
+<li>No protegen contra ITS.</li>
+<li>El coito interrumpido no se considera una opción de alta eficacia.</li>
+</ul>
+<div class="method-extra">
+<h3>Observación y límites</h3>
+<p>Incluyen registrar el ciclo, observar cambios del moco cervical y medir la temperatura basal. Requieren aprendizaje, seguimiento diario y acuerdos claros para evitar relaciones vaginales o usar barrera durante los días fértiles. Enfermedades, estrés, posparto y ciclos irregulares pueden dificultar la interpretación.</p>
+<div class="method-alert"><b>Beneficios, límites y protección:</b> Su eficacia depende mucho del uso constante y correcto. No protegen contra ITS. El calendario por sí solo no predice con certeza la ovulación. No se recomienda confiar únicamente en estos métodos cuando evitar un embarazo es prioritario.</div>
+</div>
+</div>
+</article>
+
+<!-- =====================================================
+     12. ANILLO VAGINAL
+===================================================== -->
+<article class="method-card" data-audience="women">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/anillo-vaginal.jpg" alt="Anillo vaginal" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Anillo vaginal</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">HORMONAL</span>
+<h2>Anillo vaginal</h2>
+<p>Es un aro flexible que se coloca dentro de la vagina y libera hormonas. Se utiliza durante un periodo definido y después se retira siguiendo el esquema del producto. No requiere una toma diaria, pero sí recordar el calendario de colocación y retiro.</p>
+<h3>Aspectos importantes</h3>
+<ul>
+<li>La colocación y retiro suelen ser realizados por la propia persona, tras recibir instrucciones.</li>
+<li>Puede producir cambios en el sangrado, molestias o irritación.</li>
+<li>La idoneidad depende de antecedentes y factores de salud.</li>
+<li>No protege contra ITS.</li>
+</ul>
+<div class="method-extra">
+<h3>Uso y seguimiento</h3>
+<p>Consulta el instructivo específico, porque el tiempo de uso y la semana de descanso varían según el producto. Si sale, se olvida o se coloca tarde, pide orientación para saber si necesitas respaldo anticonceptivo.</p>
+<div class="method-alert"><b>Importante:</b> no todos los anillos están disponibles en todos los servicios. No compartas el método ni improvises el calendario.</div>
+</div>
+</div>
+</article>
+
+<!-- =====================================================
+     13. DIAFRAGMA Y ESPERMICIDAS
+===================================================== -->
+<article class="method-card" data-audience="women">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/diafragma-y-espermicidas.jpg" alt="Diafragma y espermicidas" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Diafragma y espermicidas</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">BARRERA</span>
+<h2>Diafragma y espermicidas</h2>
+<p>El diafragma es una copa flexible que se coloca en la vagina para cubrir el cuello uterino; suele utilizarse con espermicida. Los espermicidas son productos que reducen la movilidad de los espermatozoides y se usan según las instrucciones.</p>
+<h3>Aspectos importantes</h3>
+<ul>
+<li>Se requiere orientación para elegir tamaño y aprender a colocarlo correctamente.</li>
+<li>El tiempo de colocación antes y después de la relación depende del producto.</li>
+<li>Pueden causar irritación o molestias en algunas personas.</li>
+<li>No ofrecen protección confiable contra ITS; se recomienda preservativo cuando exista riesgo.</li>
+</ul>
+<div class="method-extra">
+<h3>Ventajas y límites</h3>
+<p>No implican hormonas y se utilizan alrededor del momento de la relación sexual. Sin embargo, dependen de la colocación correcta en cada ocasión y pueden ser menos eficaces en el uso habitual que los métodos de larga duración.</p>
+<div class="method-alert"><b>Consulta:</b> pregunta por disponibilidad, instrucciones, posibles irritaciones y si este método se ajusta a tus necesidades.</div>
+</div>
+</div>
+</article>
+
+<!-- =====================================================
+     14. COITO INTERRUMPIDO
+===================================================== -->
+<article class="method-card" data-audience="men">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/coito-interrumpido.jpg" alt="Coito interrumpido" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Coito interrumpido</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">CONDUCTUAL · PARTICIPACIÓN MASCULINA</span>
+<h2>Coito interrumpido</h2>
+<p>Consiste en retirar el pene de la vagina antes de la eyaculación. Es una práctica que depende completamente del control y la comunicación de la pareja, pero tiene una probabilidad de falla mayor que otros métodos.</p>
+<h3>Aspectos importantes</h3>
+<ul>
+<li>El líquido preeyaculatorio puede contener espermatozoides en algunas circunstancias.</li>
+<li>El momento de retirar el pene puede ser difícil de controlar.</li>
+<li>No protege contra infecciones de transmisión sexual.</li>
+<li>No es la opción más confiable si se desea evitar un embarazo.</li>
+</ul>
+<div class="method-note">No debe confundirse con un método de alta eficacia. Considera el preservativo y consulta sobre otras opciones.</div>
+<div class="method-extra">
+<h3>Responsabilidad y protección</h3>
+<p>La prevención no debe depender de presionar a una sola persona. Si se utiliza esta práctica, es importante hablar previamente sobre los riesgos y contar con un plan ante una relación sin protección. El preservativo reduce el riesgo de muchas ITS y también ayuda a prevenir embarazos.</p>
+</div>
+</div>
+</article>
+
+<!-- =====================================================
+     15. CAPUCHÓN CERVICAL
+===================================================== -->
+<article class="method-card" data-audience="women">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/capuchon-cervical.jpg" alt="Capuchón cervical" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Capuchón cervical</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">BARRERA · SIN HORMONAS</span>
+<h2>Capuchón cervical</h2>
+<p>Es un dispositivo pequeño y flexible que se coloca dentro de la vagina para cubrir el cuello uterino e impedir el paso de los espermatozoides. Su disponibilidad puede variar y requiere aprender la colocación correcta.</p>
+<h3>Aspectos importantes</h3>
+<ul>
+<li>Debe elegirse con orientación profesional y utilizarse según las instrucciones.</li>
+<li>Generalmente se recomienda acompañarlo de espermicida, según el producto.</li>
+<li>Puede requerir permanecer colocado un tiempo después de la relación.</li>
+<li>No protege contra ITS.</li>
+</ul>
+<div class="method-note">Pregunta por disponibilidad, ajuste, tiempo de uso y posibles irritaciones.</div>
+<div class="method-extra">
+<h3>Uso responsable</h3>
+<p>La eficacia depende de que cubra correctamente el cuello uterino y se utilice en cada relación. Si se desplaza, se coloca de manera incorrecta o se retira antes de tiempo, la protección puede disminuir.</p>
+</div>
+</div>
+</article>
+
+<!-- =====================================================
+     16. ESPONJA ANTICONCEPTIVA
+===================================================== -->
+<article class="method-card" data-audience="women">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/esponja-anticonceptiva.jpg" alt="Esponja anticonceptiva" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Esponja anticonceptiva</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">BARRERA · ESPERMICIDA</span>
+<h2>Esponja anticonceptiva</h2>
+<p>Es un dispositivo suave que se introduce en la vagina antes de la relación sexual. Cubre el cuello uterino y contiene una sustancia espermicida. No está disponible en todos los países o servicios.</p>
+<h3>Aspectos importantes</h3>
+<ul>
+<li>Se utiliza siguiendo las indicaciones del fabricante.</li>
+<li>Debe respetarse el tiempo máximo de uso y el periodo posterior indicado.</li>
+<li>Puede causar irritación o resequedad.</li>
+<li>No protege contra ITS.</li>
+</ul>
+<div class="method-note">Consulta si está disponible y si es adecuada para ti; no improvises su uso.</div>
+<div class="method-extra">
+<h3>Limitaciones</h3>
+<p>Su eficacia puede ser menor en algunas personas, por ejemplo, en quienes ya han tenido un parto vaginal. El uso frecuente de ciertos espermicidas puede irritar tejidos y no sustituye al preservativo para reducir el riesgo de ITS.</p>
+</div>
+</div>
+</article>
+
+<!-- =====================================================
+     17. MÉTODO DE AMENORREA DE LACTANCIA (MELA)
+===================================================== -->
+<article class="method-card" data-audience="women">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/metodo-de-amenorrea-de-lactancia-mela.jpg" alt="Método de amenorrea de lactancia MELA" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Método de amenorrea de lactancia (MELA)</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">POSPARTO · CONDICIONES ESPECÍFICAS</span>
+<h2>Método de amenorrea de lactancia (MELA)</h2>
+<p>Puede ofrecer protección temporal después del parto cuando se cumplen simultáneamente tres condiciones: la menstruación aún no ha regresado, el bebé tiene menos de seis meses y recibe lactancia exclusiva o casi exclusiva, frecuente de día y de noche.</p>
+<h3>Aspectos importantes</h3>
+<ul>
+<li>Si una de las tres condiciones deja de cumplirse, se necesita otro método.</li>
+<li>Es temporal y requiere seguimiento de las condiciones.</li>
+<li>No protege contra ITS.</li>
+<li>Se recomienda planear con anticipación el método que se utilizará después.</li>
+</ul>
+<div class="method-note">No es simplemente “dar pecho”: solo funciona cuando se cumplen todos los criterios.</div>
+<div class="method-extra">
+<h3>Orientación posparto</h3>
+<p>Consulta con personal de salud para confirmar si cumples los criterios y elegir una alternativa compatible con la lactancia cuando sea necesario.</p>
+</div>
+</div>
+</article>
+
+<!-- =====================================================
+     18. ANTICONCEPTIVOS MASCULINOS EN INVESTIGACIÓN
+===================================================== -->
+<article class="method-card" data-audience="men">
+<div class="method-image-slot method-image-placeholder">
+<img class="method-photo" src="assets/img/metodos/anticonceptivos-masculinos-en-investigacion.jpg" alt="Anticonceptivos masculinos en investigación" loading="lazy">
+</div>
+<button type="button" class="method-toggle" aria-expanded="false" onclick="toggleMethodDetails(this)">
+<span><i class="bi bi-chevron-down"></i> Ver información de Anticonceptivos masculinos en investigación</span><i class="bi bi-plus-lg toggle-symbol"></i>
+</button>
+<div class="method-copy method-details hidden">
+<span class="method-type">INFORMACIÓN · INVESTIGACIÓN</span>
+<h2>Anticonceptivos masculinos en investigación</h2>
+<p>Se estudian alternativas hormonales y no hormonales para reducir temporalmente la producción o el transporte de espermatozoides. Aún no deben considerarse métodos de uso cotidiano disponibles para sustituir al preservativo o la vasectomía.</p>
+<h3>Lo que debes saber</h3>
+<ul>
+<li>Los productos en investigación no equivalen a métodos aprobados.</li>
+<li>Su seguridad, eficacia, reversibilidad y disponibilidad deben demostrarse en estudios.</li>
+<li>No compres ni utilices productos anunciados como anticonceptivos masculinos experimentales.</li>
+<li>Mientras tanto, las opciones establecidas incluyen preservativo y vasectomía.</li>
+</ul>
+<div class="method-note">La investigación avanza, pero no se debe confiar en un producto experimental para prevenir un embarazo.</div>
+<div class="method-extra">
+<h3>Participación masculina</h3>
+<p>Los hombres pueden asumir una parte activa de la prevención: usar preservativo, informarse, conversar con respeto y considerar la vasectomía cuando exista una decisión libre y definitiva.</p>
+</div>
+</div>
+</article>
+
+</div>
+        <div class="content-panel method-comparison"><h2>Comparación rápida de métodos</h2><p>Esta tabla sirve como orientación inicial. La disponibilidad y la idoneidad deben confirmarse con personal de salud.</p><div class="table-responsive"><table class="data-table"><thead><tr><th>Método</th><th>Tipo</th><th>Uso o duración</th><th>¿Reduce riesgo de ITS?</th></tr></thead><tbody><tr><td>Condón externo</td><td>Barrera</td><td>En cada relación</td><td><b>Sí, muchas ITS</b></td></tr><tr><td>Condón interno</td><td>Barrera</td><td>En cada relación</td><td><b>Sí, muchas ITS</b></td></tr><tr><td>Píldoras</td><td>Hormonal</td><td>Diario</td><td>No</td></tr><tr><td>Inyección</td><td>Hormonal</td><td>Mensual, bimestral o trimestral según producto</td><td>No</td></tr><tr><td>Implante</td><td>Hormonal de larga duración</td><td>Varios años según modelo</td><td>No</td></tr><tr><td>Parche</td><td>Hormonal</td><td>Esquema semanal según producto</td><td>No</td></tr><tr><td>DIU de cobre</td><td>Intrauterino no hormonal</td><td>Varios años según modelo</td><td>No</td></tr><tr><td>DIU hormonal</td><td>Intrauterino hormonal</td><td>Varios años según modelo</td><td>No</td></tr><tr><td>Anillo vaginal</td><td>Hormonal</td><td>Por ciclos según producto</td><td>No</td></tr><tr><td>Diafragma / espermicida</td><td>Barrera</td><td>En cada relación</td><td>No</td></tr><tr><td>Capuchón cervical / esponja</td><td>Barrera</td><td>En cada relación, según producto</td><td>No</td></tr><tr><td>MELA</td><td>Posparto, condiciones específicas</td><td>Hasta 6 meses si cumple criterios</td><td>No</td></tr><tr><td>Coito interrumpido</td><td>Conductual</td><td>En cada relación</td><td>No</td></tr><tr><td>Anticonceptivos masculinos en investigación</td><td>Experimental</td><td>No disponibles para uso general</td><td>No</td></tr><tr><td>Vasectomía / oclusión tubaria</td><td>Permanente</td><td>Procedimiento definitivo</td><td>No</td></tr><tr><td>Conocimiento de fertilidad</td><td>Conductual</td><td>Seguimiento continuo</td><td>No</td></tr></tbody></table></div><p class="small-note">Los preservativos son los únicos métodos anticonceptivos que también reducen el riesgo de transmisión de muchas ITS. Ningún método ofrece protección absoluta.</p></div>
+        <div class="content-panel"><h2>¿Cómo elegir un método?</h2><p>La decisión debe ser libre e informada. El personal de salud puede explicar eficacia, forma de uso, duración, efectos secundarios, contraindicaciones, interacciones, disponibilidad y posibilidad de reversión. No existe un método ideal para todas las personas.</p><p><b>Protección dual:</b> cuando se busca prevenir un embarazo y reducir el riesgo de ITS, se puede conversar con el personal de salud sobre el uso del preservativo junto con otro método anticonceptivo.</p></div></section>
+
+      <section class="view" id="view-its"><div class="page-heading"><span class="eyebrow">MÓDULO 05 · PREVENCIÓN</span><h1>Infecciones de transmisión sexual</h1><p>Información para comprender las vías de transmisión, prevención, detección y tratamiento.</p></div><div class="content-panel"><h2>¿Qué son las ITS?</h2><p>Son infecciones que se transmiten principalmente mediante contacto sexual vaginal, anal u oral. Algunas pueden transmitirse por sangre o durante el embarazo, parto o lactancia, según el agente infeccioso. Pueden ser causadas por bacterias, virus o parásitos.</p><p>Una persona puede tener una ITS sin presentar síntomas. Por eso, la ausencia de molestias no descarta una infección y las pruebas de detección pueden ser necesarias según la exposición y la valoración clínica.</p><h3>Ejemplos de ITS</h3><div class="four-grid"><article><b>VPH</b><p>Algunos tipos pueden causar verrugas y otros se relacionan con ciertos cánceres. Existen vacunas preventivas.</p></article><article><b>VIH</b><p>Afecta el sistema inmunitario. El tratamiento antirretroviral permite controlar la infección.</p></article><article><b>Sífilis</b><p>Infección bacteriana que puede causar lesiones y complicaciones si no se trata.</p></article><article><b>Gonorrea y clamidia</b><p>Infecciones bacterianas que pueden no presentar síntomas y requieren diagnóstico y tratamiento.</p></article></div><h3>Medidas de prevención</h3><ul><li>Uso correcto y constante del preservativo.</li><li>Vacunación contra VPH y hepatitis B cuando corresponda.</li><li>Pruebas de detección de acuerdo con orientación profesional.</li><li>No compartir agujas ni objetos punzocortantes.</li><li>Acudir a valoración ante síntomas o posible exposición.</li></ul><h3>Atención y tratamiento</h3><p>El tratamiento depende del agente causante. Algunas infecciones se curan con medicamentos y otras se controlan. No se recomienda automedicarse, suspender tratamientos por cuenta propia ni utilizar remedios caseros. Las parejas sexuales pueden necesitar valoración y tratamiento para evitar reinfecciones.</p></div><div class="image-slot wide-slot"><i class="bi bi-image"></i><b>ESPACIO PARA INFOGRAFÍA DE PREVENCIÓN DE ITS</b></div></section>
+
+      <section class="view" id="view-pregnancy"><div class="page-heading"><span class="eyebrow">MÓDULO 06 · CONTEXTO SOCIAL Y PREVENCIÓN</span><h1>Embarazo adolescente</h1><p>Un fenómeno multidimensional que requiere prevención, acceso a servicios, acompañamiento y oportunidades educativas.</p></div><div class="content-panel"><h2>Concepto</h2><p>El embarazo adolescente es aquel que ocurre en personas durante la adolescencia. Su análisis debe considerar la edad, las condiciones familiares, económicas, educativas, territoriales y de acceso a servicios. No existe una sola causa y no debe responsabilizarse ni estigmatizarse a quienes atraviesan esta situación.</p><h3>Factores relacionados</h3><div class="four-grid"><article><b>Información y educación</b><p>Acceso desigual a educación sexual integral, orientación y conocimiento de métodos anticonceptivos.</p></article><article><b>Acceso a servicios</b><p>Distancia, disponibilidad, horarios, costos indirectos, trato discriminatorio o falta de privacidad.</p></article><article><b>Condiciones sociales</b><p>Desigualdad, pobreza, ruralidad, violencia, coerción o redes de apoyo limitadas.</p></article><article><b>Trayectoria educativa</b><p>Riesgos para la continuidad escolar y dificultades para combinar estudio, cuidados y trabajo.</p></article></div><h3>Posibles repercusiones</h3><p>Puede requerir atención prenatal oportuna, seguimiento médico, apoyo emocional, redes familiares y comunitarias, ajustes escolares y protección de derechos. Las consecuencias varían de acuerdo con cada situación y no deben presentarse como inevitables.</p><h3>Prevención integral</h3><ul><li>Educación sexual integral adecuada a la edad.</li><li>Acceso a consejería y métodos anticonceptivos.</li><li>Prevención de violencia sexual y relaciones coercitivas.</li><li>Servicios de salud amigables y confidenciales.</li><li>Apoyo para la permanencia y continuidad educativa.</li><li>Participación de familias, escuelas, instituciones y comunidad.</li></ul></div><div class="notice"><i class="bi bi-heart"></i><div><b>Acompañamiento sin prejuicios</b><p>Quienes cursan un embarazo tienen derecho a atención digna, información, protección y continuidad educativa, sin discriminación.</p></div></div></section>
+
+      <section class="view" id="view-rights"><div class="page-heading"><span class="eyebrow">MÓDULO 07 · DERECHOS HUMANOS</span><h1>Derechos sexuales y reproductivos</h1><p>La autonomía, la privacidad, la igualdad y el acceso a la salud forman parte de la dignidad humana.</p></div><div class="content-panel"><h2>Derechos que debes conocer</h2><div class="rights-list"><article><b>Derecho a la igualdad y no discriminación</b><p>Recibir un trato digno sin discriminación por edad, género, condición social, discapacidad, origen u otras condiciones.</p></article><article><b>Derecho a la información</b><p>Acceder a información científica, clara, accesible y adecuada para tomar decisiones.</p></article><article><b>Derecho a la privacidad</b><p>Que se respete la intimidad y se protejan los datos personales de acuerdo con la legislación aplicable.</p></article><article><b>Derecho a decidir libremente</b><p>Tomar decisiones sobre el propio cuerpo y la vida reproductiva sin coerción, violencia ni presión.</p></article><article><b>Derecho a la salud</b><p>Acceder a servicios de salud sexual y reproductiva de calidad, oportunos y respetuosos.</p></article><article><b>Derecho a vivir libre de violencia</b><p>Recibir protección frente al abuso, la explotación, la coerción, el acoso y cualquier forma de violencia.</p></article></div><h3>Responsabilidad colectiva</h3><p>Escuelas, familias, instituciones de salud y comunidad pueden contribuir a crear entornos seguros, orientar sobre servicios y canalizar situaciones que requieran atención especializada. Conocer un derecho también implica reconocer cuándo está siendo vulnerado y pedir apoyo.</p></div></section>
+
+      <section class="view" id="view-consent"><div class="page-heading"><span class="eyebrow">MÓDULO 08 · RELACIONES RESPETUOSAS</span><h1>Consentimiento y relaciones saludables</h1><p>Una relación saludable reconoce la autonomía de cada persona y se construye sin control ni violencia.</p></div><div class="content-panel"><h2>¿Qué es el consentimiento?</h2><p>Es una decisión libre, voluntaria, informada y específica. No se obtiene mediante amenazas, presión, manipulación, miedo, intoxicación o aprovechamiento de una situación de vulnerabilidad. Debe existir en cada situación y puede retirarse en cualquier momento. El silencio, la inmovilidad o la ausencia de resistencia no equivalen a consentimiento.</p><h3>Características del consentimiento</h3><ul><li><b>Libre:</b> no existe presión ni amenaza.</li><li><b>Informado:</b> se comprende qué se está aceptando.</li><li><b>Específico:</b> aceptar una actividad no significa aceptar otras.</li><li><b>Reversible:</b> puede cambiarse de opinión.</li><li><b>Entusiasta y claro:</b> debe existir una expresión afirmativa, no una suposición.</li></ul><h3>Señales de una relación saludable</h3><ul><li>Respeto mutuo, escucha y comunicación.</li><li>Confianza sin vigilancia ni control permanente.</li><li>Libertad para mantener amistades, intereses y actividades.</li><li>Acuerdos sin chantajes ni manipulación.</li><li>Respeto a los límites y decisiones personales.</li></ul><h3>Señales de alerta</h3><p>Controlar contraseñas, ubicación, vestimenta o amistades; exigir fotografías íntimas; amenazar con terminar una relación para obtener algo; aislar de personas de confianza; insultar, humillar o presionar para realizar actividades no deseadas.</p></div></section>
+
+      <section class="view" id="view-violence"><div class="page-heading"><span class="eyebrow">MÓDULO 09 · PROTECCIÓN</span><h1>Prevención de violencia</h1><p>Reconocer las señales de alerta y buscar apoyo oportuno es parte del autocuidado.</p></div><div class="content-panel"><h2>Formas de violencia</h2><div class="four-grid"><article><b>Física</b><p>Golpes, empujones, lesiones u otras acciones que dañan el cuerpo.</p></article><article><b>Psicológica</b><p>Insultos, amenazas, humillaciones, intimidación, aislamiento o manipulación.</p></article><article><b>Sexual</b><p>Actos, contacto o explotación sexual sin consentimiento.</p></article><article><b>Digital</b><p>Acoso, amenazas, control digital o difusión no consentida de imágenes o información privada.</p></article></div><h3>¿Qué hacer ante una situación de violencia?</h3><ol><li>Prioriza tu seguridad y busca un lugar seguro.</li><li>Habla con una persona adulta de confianza o profesional capacitado.</li><li>Solicita apoyo de instituciones de protección o salud.</li><li>Conserva evidencias digitales solo si hacerlo no te pone en riesgo.</li><li>Si existe peligro inmediato, contacta a los servicios de emergencia.</li></ol><p>No es culpa de quien recibe violencia. No tienes que resolverlo a solas ni confrontar a la persona agresora para pedir ayuda.</p></div></section>
+
+      <section class="view" id="view-emotional"><div class="page-heading"><span class="eyebrow">MÓDULO 10 · BIENESTAR</span><h1>Salud emocional y autocuidado</h1><p>Reconocer las emociones, cuidar hábitos y construir redes de apoyo contribuye al bienestar integral.</p></div><div class="content-panel"><h2>Reconocer y expresar emociones</h2><p>Las emociones son respuestas que ayudan a interpretar experiencias y necesidades. No existen emociones prohibidas; lo importante es reconocerlas, expresarlas de manera segura y elegir estrategias adecuadas para afrontar situaciones difíciles. En la adolescencia pueden presentarse cambios en el estado de ánimo relacionados con el desarrollo y el entorno.</p><h3>Hábitos de autocuidado</h3><ul><li>Procurar horarios regulares de sueño y descanso.</li><li>Mantener alimentación suficiente y variada.</li><li>Realizar actividad física de acuerdo con las posibilidades personales.</li><li>Reservar tiempo para actividades recreativas y relaciones positivas.</li><li>Establecer límites saludables en el uso de redes y dispositivos.</li><li>Solicitar apoyo si la tristeza, ansiedad, miedo o preocupación interfieren con la vida cotidiana.</li></ul><h3>Redes de apoyo</h3><p>Pueden incluir familiares, amistades de confianza, docentes, orientación escolar, profesionales de salud y servicios comunitarios. Pedir ayuda no es una señal de debilidad: es una estrategia de cuidado.</p></div></section>
+
+      <section class="view" id="view-lifeplan">
+          <div class="page-heading">
+              <span class="eyebrow">MÓDULO 11 · DESARROLLO PERSONAL</span>
+              <h1>Proyecto de vida y toma de decisiones</h1>
+              <p>Construir metas personales permite orientar esfuerzos, reconocer recursos y evaluar alternativas.</p>
+          </div>
+
+          <div class="content-panel">
+              <h2>¿Qué es un proyecto de vida?</h2>
+              <p>Es una construcción personal que integra aspiraciones, valores, metas y acciones para orientar el desarrollo. No es un plan rígido: puede cambiar conforme se modifican los intereses, circunstancias y oportunidades.</p>
+
+              <h3>Áreas para reflexionar</h3>
+              <div class="four-grid">
+                  <article>
+                      <b>Educación</b>
+                      <p>Estudios que deseas continuar, habilidades y apoyos que necesitas.</p>
+                  </article>
+                  <article>
+                      <b>Salud y bienestar</b>
+                      <p>Hábitos, autocuidado, seguridad y relaciones positivas.</p>
+                  </article>
+                  <article>
+                      <b>Familia y comunidad</b>
+                      <p>Vínculos, responsabilidades, participación y redes de apoyo.</p>
+                  </article>
+                  <article>
+                      <b>Desarrollo profesional</b>
+                      <p>Intereses laborales, vocación, experiencias y metas económicas.</p>
+                  </article>
+              </div>
+
+              <h3>Pasos para establecer metas</h3>
+              <ol>
+                  <li>Identifica lo que es importante para ti.</li>
+                  <li>Formula metas claras, realistas y propias.</li>
+                  <li>Reconoce fortalezas, recursos y obstáculos.</li>
+                  <li>Divide cada meta en acciones pequeñas y fechas.</li>
+                  <li>Evalúa avances y modifica el plan cuando sea necesario.</li>
+              </ol>
+
+              <p>Un embarazo, una dificultad económica o una situación familiar no elimina el derecho de una persona a continuar estudiando y construir metas. Las instituciones deben orientar sobre apoyos disponibles.</p>
+          </div>
+
+          <!-- IMAGEN DEL PROYECTO DE VIDA -->
+          <div class="lifeplan-image-container">
+              <img
+                  src="assets/img/metodos/proyecto-vida.jpg"
+                  alt="Ilustración educativa sobre metas personales, sueños y proyecto de vida"
+                  class="lifeplan-image"
+                  loading="lazy">
+          </div>
+      </section>
+      <section class="view" id="view-myths">
+          <div class="page-heading">
+              <span class="eyebrow">APRENDE · CUESTIONA · COMPARTE</span>
+              <h1>Mitos y realidades</h1>
+              <p>Las creencias equivocadas pueden generar miedo, estigma y decisiones poco seguras. Presiona cada tarjeta para descubrir la explicación con enfoque de igualdad y respeto para hombres y mujeres.</p>
+          </div>
+
+          <div class="myth-intro">
+              <div>
+                  <b><i class="bi bi-lightbulb-fill"></i> ¿Cómo usar este apartado?</b>
+                  <p>Lee la afirmación, piensa si es mito o realidad y abre la tarjeta para revisar la explicación. Contrasta la información con fuentes de salud confiables y evita difundir rumores.</p>
+              </div>
+
+              <!-- IMAGEN DE MITOS Y REALIDADES -->
+              <div class="myth-image-container">
+                  <img
+                      src="assets/img/metodos/mitos-y-realidades.jpg"
+                      alt="Infografía educativa sobre mitos y realidades de la salud sexual"
+                      class="myth-image"
+                      loading="lazy">
+                  <small>Verdadero o falso: salud sexual sin prejuicios</small>
+              </div>
+          </div>
+
+          <div class="myth-grid" id="mythGrid"></div>
+
+          <div class="content-panel">
+              <h2>Una recomendación para todos</h2>
+              <p>No te bases en comentarios, retos virales o experiencias aisladas. La información sobre métodos anticonceptivos, ITS, consentimiento y salud reproductiva debe provenir de personal capacitado y fuentes oficiales.</p>
+          </div>
+      </section>
+
+      <section class="view" id="view-quiz"><div class="page-heading"><span class="eyebrow">EVALUACIÓN Y RETROALIMENTACIÓN</span><h1>Evaluación de conocimientos</h1><p>Contesta el cuestionario para identificar lo que aprendiste. Si iniciaste sesión, el resultado se guardará en tu historial.</p></div><div class="quiz-box" id="quizBox"><div class="quiz-head"><span class="pill">EDUCSEX · EVALUACIÓN GENERAL</span><span id="quizProgressText">Pregunta 1 de 12</span></div><div class="progress-line"><div id="quizProgressBar"></div></div><h2 id="quizQuestion"></h2><div id="quizOptions" class="quiz-options"></div><div class="quiz-actions"><button class="btn-outline" id="quizPrev" onclick="quizPrevious()" disabled>Anterior</button><button class="btn-main" id="quizNext" onclick="quizNext()">Siguiente <i class="bi bi-arrow-right"></i></button></div></div></section>
+
+      <section class="view" id="view-statistics"><div class="page-heading"><span class="eyebrow">MÓDULO 12 · DATOS MUNICIPALES</span><h1>Estadísticas de embarazo adolescente en Villa Victoria</h1><p>Comparación de los datos municipales recopilados para este proyecto. La información estadística debe revisarse y actualizarse periódicamente.</p></div><div class="update-information-note"><i class="bi bi-arrow-repeat"></i><div><b>Información que debe mantenerse actualizada</b><p>El contenido se elaboró con información consultada en páginas confiables y materiales de investigación. Los servicios, recomendaciones y datos pueden cambiar; verifica la información vigente con personal de salud antes de tomar decisiones.</p></div></div>
+        <div class="stats-infographics"><article><div class="stats-image-head"><span>información estadística municipal · 2020</span><b>Panorama estatal y municipal</b></div><img src="assets/img/estadisticas-municipales-2020.png" alt="Infografía sobre embarazo adolescente en el Estado de México, 2020"><p>Infografía proporcionada en el material del proyecto. La tabla municipal de la página 2 contiene los registros de Villa Victoria.</p></article><article><div class="stats-image-head"><span>información estadística municipal · 2023</span><b>Panorama estatal y municipal</b></div><img src="assets/img/estadisticas-municipales-2023.png" alt="Infografía sobre embarazo adolescente en el Estado de México, 2023"><p>Infografía proporcionada en el material del proyecto. Para el dato de Villa Victoria se toma la tabla municipal de la página 2.</p></article></div>
+        <div class="stats-kpis"><div><small>2020 · NACIMIENTOS</small><strong>424</strong><span>18.56% del total registrado</span></div><div><small>2023 · NACIMIENTOS</small><strong>402</strong><span>17.75% del total registrado</span></div><div><small>CAMBIO EN EL CONTEO</small><strong>−22</strong><span>5.19% menos que en 2020</span></div><div><small>2023 · MENORES DE 15</small><strong>7</strong><span>395 de 15 a 19 años</span></div></div>
+        <div class="stats-grid"><div class="content-panel"><div class="panel-title-row"><div><h2>Comparación municipal</h2><p>Porcentaje de nacimientos registrados por madres de 10 a 19 años.</p></div><span class="source-tag">DATOS MUNICIPALES</span></div><canvas id="statsPercentChart" height="210"></canvas></div><div class="content-panel"><div class="panel-title-row"><div><h2>Conteo de nacimientos</h2><p>Registros municipales en los dos años disponibles.</p></div></div><canvas id="statsCountChart" height="210"></canvas></div></div>
+        <div class="content-panel"><h2>Datos municipales disponibles</h2><div class="table-responsive"><table class="data-table"><thead><tr><th>Año</th><th>Total nacimientos de madres adolescentes</th><th>Menores de 15</th><th>De 15 a 19</th><th>Porcentaje</th></tr></thead><tbody><tr><td>2020</td><td>424</td><td>3</td><td>421</td><td>18.56%</td></tr><tr><td>2023</td><td>402</td><td>7</td><td>395</td><td>17.75%</td></tr></tbody></table></div><p class="small-note">Los datos corresponden a nacimientos registrados, no al número total de embarazos ni a una tasa por cada mil adolescentes. La información puede cambiar y es importante mantenerse actualizado.</p></div>
+        <div class="content-panel"><h2>Interpretación de los resultados</h2><p>Entre 2020 y 2023, el número de nacimientos registrados por madres adolescentes en Villa Victoria pasó de 424 a 402, una diferencia de 22 registros. El porcentaje reportado disminuyó de 18.56% a 17.75%, es decir, 0.81 puntos porcentuales. Esta comparación describe los datos disponibles, pero por sí sola no demuestra las causas del cambio ni permite afirmar que el riesgo individual de embarazo haya disminuido en la misma proporción.</p><p>En 2023 se registraron 7 nacimientos de madres menores de 15 años y 395 de madres de 15 a 19 años. La presencia de registros en el grupo menor de 15 años subraya la importancia de prevenir la violencia sexual, garantizar protección y asegurar acceso a servicios especializados.</p><p>Para interpretar adecuadamente las cifras también deben considerarse los cambios en el total de nacimientos, el tamaño de la población adolescente, el acceso a servicios, la continuidad escolar, la distribución territorial y las diferencias entre nacimientos registrados y embarazos ocurridos.</p></div>
+        <div class="stats-reading"><div class="stats-reading-number"><span>−0.81</span><small>puntos porcentuales</small></div><div><b>¿Qué nos dicen los datos?</b><p>Entre los años disponibles se observa una reducción descriptiva tanto en el conteo como en el porcentaje publicado. Sin embargo, la cifra de menores de 15 años pasó de 3 a 7 registros. Por eso, la prevención debe contemplar especialmente la protección de niñas y adolescentes, la detección de violencia y el acceso oportuno a servicios.</p></div></div>
+        <div class="content-panel local-demography"><span class="eyebrow">CONTEXTO MUNICIPAL · DIAGNÓSTICO SOCIODEMOGRÁFICO</span><h2>Villa Victoria: población, territorio y acceso a información</h2><p>El diagnóstico sociodemográfico municipal incluido en el material de investigación describe un municipio con <b>128 comunidades: 3 urbanas y 125 rurales</b>. En la referencia poblacional utilizada por ese documento se reportan 104,612 habitantes: 51,563 hombres (49.3%) y 53,049 mujeres (50.7%). Es un dato histórico del diagnóstico, no una cifra actual de población.</p><div class="local-demography-grid"><article><span>104,612</span><small>habitantes en la referencia del diagnóstico</small></article><article><span>128</span><small>comunidades consideradas</small></article><article><span>125</span><small>comunidades rurales</small></article><article><span>13,051</span><small>personas de 10 a 14 años (12.5% en esa referencia)</small></article></div><p>El documento también registra 6,410 hombres y 6,641 mujeres en el grupo de 10 a 14 años. Esta distribución muestra por qué la educación sexual debe dirigirse a todos los géneros y adaptarse a las necesidades de cada grupo, sin responsabilizar únicamente a las mujeres.</p><p><b>¿Por qué importa el territorio?</b> La dispersión de comunidades puede hacer relevantes factores como distancia, transporte, horarios, disponibilidad de información y privacidad al buscar atención. Estos son aspectos que conviene investigar y mejorar; no deben asumirse como causas directas de embarazo adolescente.</p><p class="small-note">La información de esta plataforma fue consultada en páginas confiables y materiales de investigación. Los datos, servicios y recomendaciones pueden cambiar; por eso es importante mantenerse actualizado y confirmar la información vigente con personal de salud.</p></div>
+        <div class="content-panel"><h2>Contexto estatal de 2023</h2><p>En el contexto estatal de 2023 se reportaron 30,616 nacimientos registrados por madres adolescentes: 570 correspondieron a menores de 15 años y 30,046 a adolescentes de 15 a 19 años. El porcentaje estatal indicado es 14.57%. Estos datos son estatales y no deben confundirse con los valores específicos de Villa Victoria.</p></div>
+        <div class="content-panel"><h2>Variables que conviene estudiar en el municipio</h2><div class="four-grid"><article><b>Edad</b><p>Diferenciar registros de menores de 15 y de 15 a 19 años.</p></article><article><b>Escolaridad</b><p>Analizar continuidad escolar y acceso a educación integral.</p></article><article><b>Territorio</b><p>Considerar localidades, distancia a servicios y condiciones rurales.</p></article><article><b>Acceso a salud</b><p>Disponibilidad, horarios, orientación y trato de los servicios.</p></article></div><p class="small-note">Estas variables son líneas de análisis. Los archivos adjuntos no proporcionan una desagregación municipal completa de cada una, por lo que no se asignan valores locales sin fuente.</p></div>
+<div class="content-panel pregnancy-gallery">
+    <h2>Galería educativa: embarazo adolescente</h2>
+    <p>Espacios para integrar fotografías de actividades escolares, infografías sobre prevención, continuidad educativa y redes de apoyo comunitario.</p>
+
+    <div class="image-gallery-grid">
+
+        <div class="gallery-image-item">
+            <img
+                src="assets/img/metodos/embarazo-adolescente-prevencion.jpg"
+                alt="Prevención del embarazo adolescente y educación integral"
+                class="gallery-photo"
+                loading="lazy">
+            <small>Prevención y educación integral</small>
+        </div>
+
+        <div class="gallery-image-item">
+            <img
+                src="assets/img/metodos/continuidad-escolar-proyecto-vida.jpg"
+                alt="Continuidad escolar y construcción de un proyecto de vida"
+                class="gallery-photo"
+                loading="lazy">
+            <small>Continuidad escolar y proyecto de vida</small>
+        </div>
+
+        <div class="gallery-image-item">
+            <img
+                src="assets/img/metodos/redes-apoyo-servicios-salud.jpg"
+                alt="Redes de apoyo familiar, comunitario y servicios de salud"
+                class="gallery-photo"
+                loading="lazy">
+            <small>Redes de apoyo y servicios de salud</small>
+        </div>
+
+    </div>
+</div>
+
+<div class="content-panel its-gallery">
+    <h2>Apoyos visuales sobre ITS</h2>
+    <p>Agrega ilustraciones educativas sobre prevención, pruebas, vacunación y atención sin estigma. Evita fotografías explícitas o que identifiquen pacientes.</p>
+
+    <div class="image-gallery-grid">
+
+        <div class="gallery-image-item">
+            <img
+                src="assets/img/metodos/prevencion-its.jpg"
+                alt="Infografía educativa sobre prevención de infecciones de transmisión sexual"
+                class="gallery-photo"
+                loading="lazy">
+            <small>Prevención de ITS</small>
+        </div>
+
+        <div class="gallery-image-item">
+            <img
+                src="assets/img/metodos/pruebas-atencion-its.jpg"
+                alt="Información educativa sobre pruebas y atención oportuna de ITS"
+                class="gallery-photo"
+                loading="lazy">
+            <small>Pruebas y atención oportuna</small>
+        </div>
+
+        <div class="gallery-image-item">
+            <img
+                src="assets/img/metodos/vacunacion-vph-hepatitis-b.jpg"
+                alt="Infografía sobre vacunación contra el VPH y hepatitis B"
+                class="gallery-photo"
+                loading="lazy">
+            <small>Vacunación VPH y hepatitis B</small>
+        </div>
+
+    </div>
+</div>
+</section>
+ 
+<section class="view" id="view-centers">
+
+    <div class="page-heading">
+        <span class="eyebrow">REDES DE APOYO</span>
+        <h1>Centros de atención médica</h1>
+        <p>Ubica cinco servicios de salud de Villa Victoria: hospital, centro médico, dos centros de salud y laboratorio. Abre cada ficha para consultar su ubicación exacta en Google Maps.</p>
+    </div>
+
+    <div class="update-information-note">
+        <i class="bi bi-arrow-repeat"></i>
+        <div>
+            <b>Información que debe mantenerse actualizada</b>
+            <p>El contenido se elaboró con información consultada en páginas confiables y materiales de investigación. Los servicios, recomendaciones y datos pueden cambiar; verifica la información vigente con personal de salud antes de tomar decisiones.</p>
+        </div>
+    </div>
+
+    <div class="notice">
+        <i class="bi bi-clipboard-check"></i>
+        <div>
+            <b>Directorio responsable</b>
+            <p>Los enlaces de ubicación fueron proporcionados para este directorio. Los horarios, servicios, requisitos y disponibilidad pueden cambiar; confirma los detalles directamente con cada establecimiento.</p>
+        </div>
+    </div>
+
+    <!-- BUSCADOR Y FILTROS -->
+    <div class="center-directory-tools">
+
+        <div class="center-search-row">
+            <input
+                id="centerSearch"
+                type="search"
+                placeholder="Buscar hospital, centro o laboratorio..."
+                oninput="filterCenters()">
+
+            <span id="centerCount" class="center-count">
+                5 lugares disponibles
+            </span>
+        </div>
+
+        <div class="center-filter-row">
+            <button class="center-filter active"
+                data-center-filter="all"
+                onclick="setCenterFilter('all',this)">
+                Todos
+            </button>
+
+            <button class="center-filter"
+                data-center-filter="hospital"
+                onclick="setCenterFilter('hospital',this)">
+                Hospitales
+            </button>
+
+            <button class="center-filter"
+                data-center-filter="clinic"
+                onclick="setCenterFilter('clinic',this)">
+                Centros médicos
+            </button>
+
+            <button class="center-filter"
+                data-center-filter="health"
+                onclick="setCenterFilter('health',this)">
+                Centros de salud
+            </button>
+
+            <button class="center-filter"
+                data-center-filter="lab"
+                onclick="setCenterFilter('lab',this)">
+                Laboratorios
+            </button>
+        </div>
+    </div>
+
+    <!-- DIRECTORIO DE LOS CINCO ESTABLECIMIENTOS -->
+    <div id="centerList" class="center-grid">
+
+        <!-- 1. HOSPITAL MUNICIPAL -->
+        <article class="center-card"
+            data-center-type="\1" data-kind="\1"
+            data-center-search="hospital municipal guadalupe victoria bicentenario hospital villa victoria">
+
+            <div class="center-card-image">
+                <img
+                    src="assets/img/metodos/hospital-municipal.jpg"
+                    alt="Hospital Municipal Guadalupe Victoria Bicentenario"
+                    loading="lazy">
+            </div>
+
+            <div class="center-card-content">
+                <span class="center-category">Hospital municipal</span>
+
+                <h2>Hospital Municipal Guadalupe Victoria Bicentenario</h2>
+
+                <p class="center-location">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    Villa Victoria, Estado de México
+                </p>
+
+                <a
+                    href="https://maps.app.goo.gl/UAULPWLWYjAu9uEB7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="center-map-button">
+                    <i class="bi bi-map"></i>
+                    Ver ubicación en Google Maps
+                </a>
+            </div>
+        </article>
+
+        <!-- 2. CENTRO MÉDICO -->
+        <article class="center-card"
+            data-center-type="\1" data-kind="\1"
+            data-center-search="centro medico villa victoria">
+
+            <div class="center-card-image">
+                <img
+                    src="assets/img/metodos/centro-medico-villa-victoria.jpg"
+                    alt="Centro Médico Villa Victoria"
+                    loading="lazy">
+            </div>
+
+            <div class="center-card-content">
+                <span class="center-category">Centro médico</span>
+
+                <h2>Centro Médico Villa Victoria</h2>
+
+                <p class="center-location">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    Villa Victoria, Estado de México
+                </p>
+
+                <a
+                    href="https://maps.app.goo.gl/iKxSnxAX8yTWvyJs6"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="center-map-button">
+                    <i class="bi bi-map"></i>
+                    Ver ubicación en Google Maps
+                </a>
+            </div>
+        </article>
+
+        <!-- 3. CENTRO DE SALUD LAS PEÑAS -->
+        <article class="center-card"
+            data-center-type="\1" data-kind="\1"
+            data-center-search="centro salud rural las peñas villa victoria">
+
+            <div class="center-card-image">
+                <img
+                    src="assets/img/metodos/centro-salud-las-penas.jpg"
+                    alt="Centro de Salud Rural Las Peñas"
+                    loading="lazy">
+            </div>
+
+            <div class="center-card-content">
+                <span class="center-category">Centro de salud rural</span>
+
+                <h2>Centro de Salud Rural Las Peñas</h2>
+
+                <p class="center-location">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    Las Peñas, Villa Victoria, Estado de México
+                </p>
+
+                <a
+                    href="https://maps.app.goo.gl/hrjTeVvcMPjjgBBf6"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="center-map-button">
+                    <i class="bi bi-map"></i>
+                    Ver ubicación en Google Maps
+                </a>
+            </div>
+        </article>
+
+        <!-- 4. CENTRO DE SALUD LOS CEDROS -->
+        <article class="center-card"
+            data-center-type="\1" data-kind="\1"
+            data-center-search="imss bienestar centro salud los cedros villa victoria">
+
+            <div class="center-card-image">
+                <img
+                    src="assets/img/metodos/centro-salud-los-cedros.jpg"
+                    alt="IMSS Bienestar Centro de Salud Los Cedros"
+                    loading="lazy">
+            </div>
+
+            <div class="center-card-content">
+                <span class="center-category">Centro de salud · IMSS-Bienestar</span>
+
+                <h2>IMSS Bienestar - Centro de Salud Los Cedros</h2>
+
+                <p class="center-location">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    Los Cedros, Villa Victoria, Estado de México
+                </p>
+
+                <a
+                    href="https://maps.app.goo.gl/wc36eJV4cJmo1fQC8"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="center-map-button">
+                    <i class="bi bi-map"></i>
+                    Ver ubicación en Google Maps
+                </a>
+            </div>
+        </article>
+
+        <!-- 5. CURIE LABORATORIOS -->
+        <article class="center-card"
+            data-center-type="\1" data-kind="\1"
+            data-center-search="curie laboratorios sucursal villa victoria laboratorio clinico">
+
+            <div class="center-card-image">
+                <img
+                    src="assets/img/metodos/curie-laboratorio.jpg"
+                    alt="Curie Laboratorios Sucursal Villa Victoria"
+                    loading="lazy">
+            </div>
+
+            <div class="center-card-content">
+                <span class="center-category">Laboratorio clínico</span>
+
+                <h2>Curie Laboratorios Sucursal Villa Victoria</h2>
+
+                <p class="center-location">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    Villa Victoria, Estado de México
+                </p>
+
+                <a
+                    href="https://maps.app.goo.gl/yUbBckuqv2doXUUD7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="center-map-button">
+                    <i class="bi bi-map"></i>
+                    Ver ubicación en Google Maps
+                </a>
+            </div>
+        </article>
+
+        <div id="centerEmpty" class="empty-state" style="display:none;">
+            No se encontraron establecimientos con esa búsqueda.
+        </div>
+
+    </div>
+
+</section>
+
+      <section class="view" id="view-orientation">
+  <div class="page-heading"><span class="eyebrow">CANAL DE APOYO EDUCATIVO</span><h1>Orientación anónima</h1><p>Consulta una guía interactiva con preguntas y respuestas preparadas sobre educación sexual integral, salud reproductiva, autocuidado, prevención y derechos. Puedes elegir una pregunta o escribir tu duda con tus propias palabras.</p></div>
+  <div class="ai-chat-layout">
+    <div class="content-panel ai-chat-panel">
+      <div class="ai-chat-header"><div class="ai-chat-avatar"><i class="bi bi-chat-square-heart"></i></div><div><h2>Guía interactiva EducSex</h2><p><span class="ai-status-dot"></span> Biblioteca educativa disponible sin conexión a servicios externos</p></div><button type="button" class="ai-clear-button" onclick="clearAnonymousChat()" title="Limpiar conversación"><i class="bi bi-trash3"></i> Limpiar</button></div>
+      <div class="ai-chat-notice"><i class="bi bi-shield-lock"></i><span>Este chat es simulado: utiliza una biblioteca de preguntas y respuestas educativas incluida en el programa. No se conecta a servicios externos de inteligencia artificial ni a otra IA, no envía tus preguntas a servicios externos y no guarda la conversación en la base de datos.</span></div>
+      <div class="faq-library">
+        <div class="faq-library-heading"><div><span class="eyebrow">EXPLORA LOS TEMAS</span><h3>¿Qué te gustaría aprender?</h3><p>Selecciona un tema y después elige una pregunta para consultar una explicación amplia.</p></div><span class="faq-count">44 respuestas</span></div>
+        <div id="anonymousFaqCategories" class="faq-category-list" aria-label="Temas de orientación"></div>
+        <div class="faq-search-wrap"><i class="bi bi-search"></i><input id="anonymousFaqSearch" type="search" placeholder="Buscar una pregunta o tema..." oninput="searchAnonymousFaq(this.value)" aria-label="Buscar en las preguntas frecuentes"></div>
+        <div id="anonymousFaqQuestions" class="faq-question-list" aria-live="polite"></div>
+      </div>
+      <div id="anonymousChatMessages" class="ai-chat-messages" aria-live="polite">
+        <div class="ai-message assistant"><div class="ai-message-label">Guía EducSex</div><div class="ai-bubble">¡Hola! Soy la guía interactiva de EducSex. Tengo una biblioteca de preguntas y respuestas sobre pubertad, anticoncepción, ITS, consentimiento, relaciones saludables, embarazo, diversidad y autocuidado. Elige una pregunta de la biblioteca o escribe una duda para buscar el tema más relacionado.</div></div>
+      </div>
+      <div class="ai-chat-compose">
+        <label class="sr-only" for="anonymousChatInput">Escribe tu pregunta</label>
+        <textarea id="anonymousChatInput" rows="2" maxlength="500" placeholder="Escribe una pregunta, por ejemplo: ¿cómo funciona el implante anticonceptivo?"></textarea>
+        <button type="button" id="anonymousChatSend" onclick="sendAnonymousChat()" ><i class="bi bi-search"></i><span>Consultar</span></button>
+      </div>
+      <p id="anonymousChatStatus" class="form-message" role="status">Las respuestas proceden de la biblioteca educativa incluida en EducSex. Si no hay una coincidencia, te sugerirá preguntas relacionadas.</p>
+    </div>
+    <aside class="content-panel ai-safety-panel"><h2>Cómo funciona esta guía</h2>
+      <div class="ai-safety-item"><i class="bi bi-journal-bookmark"></i><div><b>Información preparada</b><p>Las explicaciones están organizadas por temas y fueron incorporadas previamente al programa. No se generan respuestas nuevas como lo haría una inteligencia artificial.</p></div></div>
+      <div class="ai-safety-item"><i class="bi bi-search"></i><div><b>Preguntas por tema</b><p>Puedes seleccionar categorías, consultar preguntas sugeridas o escribir palabras clave para encontrar la respuesta más relacionada.</p></div></div>
+      <div class="ai-safety-item"><i class="bi bi-person-lock"></i><div><b>Privacidad</b><p>La conversación se mantiene temporalmente en esta ventana. No se envía a servicios externos de inteligencia artificial ni se registra en la base de datos. Evita escribir datos personales.</p></div></div>
+      <div class="ai-safety-item"><i class="bi bi-heart-pulse"></i><div><b>Orientación educativa</b><p>La guía no diagnostica ni prescribe tratamientos. Para decisiones médicas, síntomas, pruebas o anticoncepción, consulta a personal de salud.</p></div></div>
+      <div class="ai-safety-item"><i class="bi bi-telephone"></i><div><b>Si existe peligro o urgencia</b><p>Este chat no es un servicio de emergencia ni se supervisa en tiempo real. Busca apoyo de una persona adulta de confianza. En peligro inmediato en México, llama al 911.</p></div></div>
+      <div class="notice"><i class="bi bi-info-circle"></i><div><b>Alcance de las respuestas</b><p>La biblioteca cubre temas generales. Si tu pregunta no está incluida, el chat te mostrará opciones cercanas; no inventará una respuesta clínica personalizada.</p></div></div>
+    </aside>
+  </div>
+</section>
+
+      <section class="view" id="view-survey">
+        <div class="page-heading guide-heading"><span class="eyebrow">PARTICIPACIÓN · MEJORA CONTINUA</span><h1>Cuestionario de necesidades y aprendizaje</h1><p>Tu opinión ayuda a que EducSex explique mejor los temas que realmente necesita conocer la comunidad estudiantil.</p></div>
+        <div class="survey-banner"><i class="bi bi-shield-lock-fill"></i><div><b>Encuesta anónima y voluntaria</b><p>No solicitamos nombre, correo, teléfono ni datos íntimos. Las respuestas se guardan en la base de datos para análisis educativo y mejora de contenidos.</p></div></div>
+        <div class="content-panel form-content survey-panel"><div class="survey-progress"><span id="surveyStepText">Cuestionario · 8 preguntas</span><span>Tiempo estimado: 3 minutos</span></div>
+          <form id="surveyForm" onsubmit="submitSurvey(event)">
+            <div class="survey-question"><span>01</span><div><label for="surveyInterest">¿Qué tema te gustaría comprender mejor?</label><select id="surveyInterest" required><option value="">Selecciona una opción</option><option>Educación sexual integral</option><option>Anatomía, pubertad y menstruación</option><option>Métodos anticonceptivos</option><option>Infecciones de transmisión sexual</option><option>Embarazo adolescente</option><option>Derechos sexuales y reproductivos</option><option>Consentimiento y relaciones saludables</option><option>Violencia y seguridad digital</option><option>Salud emocional y proyecto de vida</option><option>Todos los temas</option></select></div></div>
+            <div class="survey-question"><span>02</span><div><label for="surveyKnowledge">¿Cómo consideras actualmente tu conocimiento sobre educación sexual integral?</label><select id="surveyKnowledge" required><option value="">Selecciona</option><option>Muy amplio</option><option>Bueno, pero tengo algunas dudas</option><option>Básico</option><option>Necesito aprender desde lo esencial</option><option>Prefiero no responder</option></select></div></div>
+            <div class="survey-question"><span>03</span><div><label for="surveySource">¿En dónde te gustaría recibir información confiable?</label><select id="surveySource" required><option value="">Selecciona</option><option>Plataforma web interactiva</option><option>Personal de salud</option><option>Docentes u orientación escolar</option><option>Pláticas y talleres</option><option>Guías, infografías y folletos</option><option>Videos educativos</option></select></div></div>
+            <div class="survey-question"><span>04</span><div><label>¿Qué tan importante consideras que la escuela ofrezca educación sexual integral?</label><div class="survey-options"><label><input type="radio" name="surveyImportance" value="Muy importante" required> Muy importante</label><label><input type="radio" name="surveyImportance" value="Importante"> Importante</label><label><input type="radio" name="surveyImportance" value="Poco importante"> Poco importante</label><label><input type="radio" name="surveyImportance" value="No estoy seguro/a"> No estoy seguro/a</label></div></div></div>
+            <div class="survey-question"><span>05</span><div><label for="surveyConfidence">¿Qué tanta confianza tienes para hacer preguntas sobre estos temas a una persona adulta o profesional?</label><select id="surveyConfidence" required><option value="">Selecciona</option><option>Mucha confianza</option><option>Algo de confianza</option><option>Poca confianza</option><option>Ninguna confianza por ahora</option><option>Prefiero no responder</option></select></div></div>
+            <div class="survey-question"><span>06</span><div><label for="surveyFormat">¿Qué recurso te ayudaría más a aprender?</label><select id="surveyFormat" required><option value="">Selecciona</option><option>Lecturas breves con ejemplos</option><option>Videos y animaciones</option><option>Infografías e ilustraciones</option><option>Cuestionarios con retroalimentación</option><option>Casos prácticos y actividades</option><option>Sesiones guiadas y talleres</option></select></div></div>
+            <div class="survey-question"><span>07</span><div><label for="surveyBarrier">¿Qué puede dificultar que encuentres información confiable?</label><select id="surveyBarrier" required><option value="">Selecciona</option><option>Vergüenza o miedo a ser juzgado/a</option><option>Información contradictoria en internet</option><option>No saber a quién preguntar</option><option>Poca disponibilidad de materiales</option><option>Falta de tiempo o acceso a internet</option><option>Ninguna de las anteriores</option></select></div></div>
+            <div class="survey-question"><span>08</span><div><label for="surveySuggestion">¿Qué recomendación harías para mejorar EducSex? (opcional)</label><textarea id="surveySuggestion" maxlength="1200" rows="4" placeholder="Escribe una idea general. No incluyas nombres ni experiencias íntimas identificables."></textarea></div></div>
+            <label class="check-line survey-consent"><input type="checkbox" required> Confirmo que participo voluntariamente y comprendo que mis respuestas se utilizarán de forma agregada para mejorar el proyecto educativo.</label>
+            <button class="btn-main survey-submit" type="submit"><i class="bi bi-send-check"></i> Enviar mis respuestas</button><p id="surveyMessage" class="form-message" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="view" id="view-profile"><div class="page-heading"><span class="eyebrow">CUENTA PERSONAL</span><h1>Mi perfil</h1><p>Consulta tus datos básicos y el historial de aprendizaje asociado a tu cuenta.</p></div><div class="profile-card"><div class="profile-avatar"><i class="bi bi-person"></i></div><div><h2 id="profileName">Usuario</h2><p id="profileEmail">correo</p><span id="profileRole" class="role-pill">Estudiante</span></div></div><div class="stats-kpis compact"><div><small>EVALUACIONES</small><strong id="profileAttempts">0</strong><span>Intentos guardados</span></div><div><small>ÚLTIMO RESULTADO</small><strong id="profileScore">—</strong><span>Porcentaje obtenido</span></div></div><div class="content-panel"><h2>Historial de evaluaciones</h2><div id="profileHistory" class="empty-state">Inicia sesión para consultar tu historial.</div></div></section>
+
+      <!-- ADMIN -->
+      <section class="view" id="view-admin">
+        <div class="admin-page-heading">
+          <div><span class="eyebrow">ÁREA PRIVADA · EDUCSEX</span><h1>Centro de administración</h1><p>Organiza y actualiza la información de la plataforma desde un solo lugar. Elige una herramienta para comenzar.</p></div>
+          <div class="admin-heading-mark"><i class="bi bi-shield-check"></i><span>Acceso autorizado</span></div>
+        </div>
+        <div class="admin-welcome-strip"><i class="bi bi-person-check"></i><div><b>Sesión administrativa activa</b><p>Los cambios que guardes aquí podrán reflejarse en la plataforma que consultan los estudiantes. Revisa la información antes de publicarla.</p></div></div>
+        <div class="admin-section-heading"><div><span class="eyebrow">GESTIÓN DEL SITIO</span><h2>Contenido y presentación</h2><p>Modifica lo que las personas usuarias ven y consultan.</p></div></div>
+        <div class="admin-tools-grid">
+          <button class="admin-tool-card" onclick="showView('manageSite')"><span class="admin-tool-icon green"><i class="bi bi-pencil-square"></i></span><span class="admin-tool-copy"><b>Editor general del sitio</b><small>Editar textos y descripciones de las páginas.</small></span><i class="bi bi-arrow-up-right admin-tool-arrow"></i></button>
+          <button class="admin-tool-card" onclick="showView('manageContent')"><span class="admin-tool-icon purple"><i class="bi bi-journal-richtext"></i></span><span class="admin-tool-copy"><b>Contenidos educativos</b><small>Agregar, actualizar y publicar materiales.</small></span><i class="bi bi-arrow-up-right admin-tool-arrow"></i></button>
+          <button class="admin-tool-card" onclick="showView('manageFaq')"><span class="admin-tool-icon pink"><i class="bi bi-chat-square-text"></i></span><span class="admin-tool-copy"><b>Preguntas del chat</b><small>Crear, corregir, ocultar o eliminar respuestas personalizadas.</small></span><i class="bi bi-arrow-up-right admin-tool-arrow"></i></button>
+        </div>
+        <div class="admin-section-heading"><div><span class="eyebrow">INFORMACIÓN Y SEGUIMIENTO</span><h2>Registros de la plataforma</h2><p>Administra directorios, datos y participación.</p></div></div>
+        <div class="admin-tools-grid">
+          <button class="admin-tool-card" onclick="showView('manageCenters')"><span class="admin-tool-icon teal"><i class="bi bi-hospital"></i></span><span class="admin-tool-copy"><b>Centros de atención</b><small>Registrar y actualizar unidades y servicios verificados.</small></span><i class="bi bi-arrow-up-right admin-tool-arrow"></i></button>
+          <button class="admin-tool-card" onclick="showView('manageStats')"><span class="admin-tool-icon orange"><i class="bi bi-bar-chart-line"></i></span><span class="admin-tool-copy"><b>Estadísticas locales</b><small>Actualizar indicadores, años, fuentes y notas.</small></span><i class="bi bi-arrow-up-right admin-tool-arrow"></i></button>
+          <button class="admin-tool-card" onclick="showView('manageInbox')"><span class="admin-tool-icon blue"><i class="bi bi-inbox"></i></span><span class="admin-tool-copy"><b>Bandeja de orientación</b><small>Revisar y actualizar el estado de mensajes anónimos recibidos.</small></span><i class="bi bi-arrow-up-right admin-tool-arrow"></i></button>
+          <button class="admin-tool-card" onclick="showView('manageSurveys')"><span class="admin-tool-icon gold"><i class="bi bi-clipboard-data"></i></span><span class="admin-tool-copy"><b>Respuestas de encuestas</b><small>Consultar resultados y exportar respuestas a CSV.</small></span><i class="bi bi-arrow-up-right admin-tool-arrow"></i></button>
+        </div>
+        <div class="admin-section-heading"><div><span class="eyebrow">CONTROL Y SEGURIDAD</span><h2>Administración de cuentas y auditoría</h2><p>Consulta perfiles registrados y revisa el historial de cambios administrativos.</p></div></div>
+        <div class="admin-tools-grid">
+          <button class="admin-tool-card" onclick="showView('manageUsers')"><span class="admin-tool-icon blue"><i class="bi bi-people"></i></span><span class="admin-tool-copy"><b>Usuarios y cuentas</b><small>Consultar perfiles, actualizar datos y eliminar cuentas normales.</small></span><i class="bi bi-arrow-up-right admin-tool-arrow"></i></button>
+          <button class="admin-tool-card" onclick="showView('manageAudit')"><span class="admin-tool-icon gold"><i class="bi bi-clock-history"></i></span><span class="admin-tool-copy"><b>Registro de actividad</b><small>Consultar quién creó, modificó o eliminó registros.</small></span><i class="bi bi-arrow-up-right admin-tool-arrow"></i></button>
+        </div>
+        <div class="admin-security-note"><i class="bi bi-shield-lock"></i><div><b>Protección de la administración</b><p>Este espacio solo está disponible para una cuenta cuyo rol esté autorizado en Supabase. No compartas tus credenciales y verifica los datos antes de publicarlos.</p></div></div>
+      </section>
+
+      <section class="view" id="view-manageSite">
+        <div class="page-heading"><span class="eyebrow">ADMINISTRACIÓN · CONTROL GENERAL</span><h1>Editor general de EducSex</h1><p>Modifica los textos visibles de las secciones educativas directamente desde la plataforma. Los cambios se guardan en Supabase y se muestran también a los estudiantes.</p></div>
+        <div class="content-panel site-editor-intro">
+          <div class="site-editor-icon"><i class="bi bi-pencil-square"></i></div>
+          <div><h2>Edición visual de la página</h2><p>Activa el modo de edición para seleccionar títulos, párrafos, explicaciones y textos de las secciones. Puedes revisar todas las ventanas del sitio, cambiar su contenido y guardar tus modificaciones.</p></div>
+          <div class="site-editor-actions"><button class="btn-main" id="siteEditToggle" onclick="toggleSiteEditMode()"><i class="bi bi-pencil"></i> Activar modo edición</button><button class="btn-outline" id="siteSaveChanges" onclick="saveSiteTextChanges()" disabled><i class="bi bi-cloud-check"></i> Guardar todos los cambios</button><button class="btn-ghost" onclick="restoreSiteTextChanges()">Cancelar cambios sin guardar</button></div>
+          <p id="siteEditorMessage" class="form-message" role="status">Los cambios guardados serán visibles para los usuarios normales. No se pueden modificar desde aquí contraseñas, permisos, código del programa ni configuración de Supabase.</p>
+        </div>
+        <div class="content-panel"><h2>Secciones disponibles</h2><p>Abre una sección del menú y activa el modo de edición para cambiar su texto. El editor cubre títulos, subtítulos, explicaciones, descripciones y textos de apoyo. Los controles de navegación, botones funcionales y campos de formulario permanecen protegidos.</p><div class="admin-shortcuts"><button onclick="showView('home')"><i class="bi bi-house"></i><b>Inicio</b><small>Portada y bienvenida</small></button><button onclick="showView('guide')"><i class="bi bi-journal-richtext"></i><b>Guía integral</b><small>Contenido educativo</small></button><button onclick="showView('methods')"><i class="bi bi-shield-plus"></i><b>Métodos anticonceptivos</b><small>Fichas y explicaciones</small></button><button onclick="showView('orientation')"><i class="bi bi-chat-heart"></i><b>Orientación</b><small>Preguntas frecuentes</small></button><button onclick="showView('statistics')"><i class="bi bi-bar-chart"></i><b>Estadísticas</b><small>Datos e interpretación</small></button><button onclick="showView('centers')"><i class="bi bi-geo-alt"></i><b>Centros de atención</b><small>Directorio local</small></button></div></div>
+        <div class="content-panel"><h2>Administración de registros</h2><p>Además del editor visual, utiliza los módulos administrativos para agregar, modificar, publicar o eliminar contenidos educativos, centros de atención, estadísticas y recursos.</p><div class="admin-shortcuts"><button onclick="showView('manageContent')"><i class="bi bi-journal-plus"></i><b>Contenidos</b><small>Crear y editar contenidos</small></button><button onclick="showView('manageCenters')"><i class="bi bi-hospital"></i><b>Centros</b><small>Editar directorio</small></button><button onclick="showView('manageStats')"><i class="bi bi-graph-up"></i><b>Estadísticas</b><small>Actualizar indicadores</small></button><button onclick="showView('manageSurveys')"><i class="bi bi-clipboard-data"></i><b>Encuestas</b><small>Consultar respuestas</small></button></div></div>
+      </section>
+
+      <section class="view" id="view-manageFaq">
+        <div class="page-heading"><span class="eyebrow">ADMINISTRACIÓN · ORIENTACIÓN</span><h1>Administrar preguntas y respuestas</h1><p>Actualiza la biblioteca del chat simulado: categorías, preguntas, palabras clave y explicaciones. Los cambios se guardan en Supabase y se reflejan en el chat de los estudiantes.</p></div>
+        <div class="content-panel">
+          <h2>Crear o editar una pregunta</h2>
+          <form id="faqAdminForm" onsubmit="saveFaqEntry(event)">
+            <input type="hidden" id="faqAdminKey" value="">
+            <label for="faqAdminCategory">Categoría</label><input id="faqAdminCategory" list="faqAdminCategories" required maxlength="100" placeholder="Ej. Métodos anticonceptivos">
+            <datalist id="faqAdminCategories"></datalist>
+            <label for="faqAdminQuestion">Pregunta que verá el estudiante</label><input id="faqAdminQuestion" required maxlength="240" placeholder="Escribe una pregunta clara y completa">
+            <label for="faqAdminKeywords">Palabras clave (separadas por coma)</label><input id="faqAdminKeywords" maxlength="500" placeholder="anticonceptivo, prevención, salud">
+            <label for="faqAdminAnswer">Respuesta educativa extensa</label><textarea id="faqAdminAnswer" rows="8" required maxlength="12000" placeholder="Redacta una explicación clara, respetuosa y con información confiable..."></textarea>
+            <label class="check-line"><input id="faqAdminPublished" type="checkbox" checked> Mostrar esta pregunta en el chat de estudiantes</label>
+            <div class="site-editor-actions"><button class="btn-main" type="submit"><i class="bi bi-save"></i> Guardar pregunta</button><button class="btn-outline" type="button" onclick="resetFaqAdminForm()">Nueva pregunta / Limpiar</button></div>
+            <p id="faqAdminMessage" class="form-message" role="status"></p>
+          </form>
+        </div>
+        <div class="content-panel"><div class="panel-title-row"><div><h2>Biblioteca de preguntas</h2><p>Selecciona una pregunta para editarla. Puedes ocultarla sin eliminarla o borrar una personalización para recuperar la versión original.</p></div><button class="btn-outline" onclick="loadFaqAdmin()"><i class="bi bi-arrow-clockwise"></i> Actualizar</button></div><div id="faqAdminList" class="admin-list">Cargando preguntas...</div></div>
+      </section>
+
+      <section class="view" id="view-manageContent"><div class="page-heading"><span class="eyebrow">ADMINISTRACIÓN · CONTENIDOS</span><h1>Gestionar contenidos educativos</h1><p>Agrega, actualiza y publica contenidos para las ventanas de aprendizaje.</p></div><div class="content-panel"><h2>Nuevo contenido</h2><form id="contentForm" onsubmit="saveContent(event)"><input type="hidden" id="contentEditId" value=""><div class="form-two"><div><label>Título</label><input id="contentTitle" required maxlength="140"></div><div><label>Categoría</label><select id="contentCategory" required><option value="">Seleccionar</option><option>Educación sexual integral</option><option>Anatomía y pubertad</option><option>Salud reproductiva</option><option>Anticoncepción</option><option>ITS</option><option>Embarazo adolescente</option><option>Derechos</option><option>Relaciones y consentimiento</option><option>Prevención de violencia</option><option>Salud emocional</option><option>Proyecto de vida</option></select></div></div><label>Resumen</label><textarea id="contentSummary" rows="2" maxlength="350"></textarea><label>Contenido completo</label><textarea id="contentBody" rows="8" required maxlength="12000"></textarea><label class="check-line"><input id="contentPublished" type="checkbox"> Publicar inmediatamente</label><button class="btn-main">Guardar contenido <i class="bi bi-cloud-arrow-up"></i></button><button type="button" id="contentCancelEdit" class="btn-outline hidden" onclick="cancelRecordEdit('educational_contents')">Cancelar edición</button><p id="contentMessage" class="form-message"></p></form></div><div class="content-panel"><h2>Contenidos registrados</h2><div id="contentAdminList" class="admin-list">Conecta Supabase para consultar registros.</div></div></section>
+
+      <section class="view" id="view-manageCenters"><div class="page-heading"><span class="eyebrow">ADMINISTRACIÓN · DIRECTORIO</span><h1>Registrar centros de atención</h1><p>Agrega únicamente unidades verificadas. La publicación requiere confirmar los datos directamente con la institución.</p></div><div class="content-panel"><form id="centerForm" onsubmit="saveCenter(event)"><input type="hidden" id="centerEditId" value=""><div class="form-two"><div><label>Nombre oficial de la unidad</label><input id="centerName" required maxlength="160"></div><div><label>Institución</label><input id="centerInstitution" maxlength="100" placeholder="IMSS Bienestar, ISEM, DIF..."></div></div><label>Dirección completa</label><input id="centerAddress" required maxlength="250"><div class="form-two"><div><label>Localidad</label><input id="centerLocality" required maxlength="100"></div><div><label>Teléfono institucional</label><input id="centerPhone" maxlength="30"></div></div><label>Servicios disponibles (separados por coma)</label><input id="centerServices" placeholder="Medicina general, planificación familiar..."><label>Horario verificado</label><input id="centerHours" maxlength="120"><label>Enlace directo de ubicación en Google Maps</label><input id="centerMaps" type="url" placeholder="Pega aquí el enlace de Google Maps del establecimiento"><small class="form-hint">Abre Google Maps, selecciona la unidad correcta, pulsa Compartir y pega aquí el enlace. No publiques ubicaciones aproximadas sin verificarlas.</small><div class="form-two"><div><label>Latitud (opcional)</label><input id="centerLat" type="number" step="any"></div><div><label>Longitud (opcional)</label><input id="centerLng" type="number" step="any"></div></div><label class="check-line"><input id="centerVerified" type="checkbox" required> Confirmo que verifiqué nombre, dirección, servicios y contacto.</label><label class="check-line"><input id="centerPublished" type="checkbox"> Publicar en el directorio</label><button class="btn-main">Guardar centro <i class="bi bi-plus-circle"></i></button><button type="button" id="centerCancelEdit" class="btn-outline hidden" onclick="cancelRecordEdit('health_centers')">Cancelar edición</button><p id="centerMessage" class="form-message"></p></form></div><div class="content-panel center-templates"><h2>Las cinco ubicaciones del directorio</h2><p>Estas son las cinco unidades que aparecerán en el directorio público. Puedes seleccionarlas para completar el registro administrativo. Antes de publicar datos adicionales, confirma directamente los horarios y servicios.</p><div class="center-template-grid">
+<button type="button" onclick="prefillCenter('Hospital Municipal Guadalupe Victoria Bicentenario','Hospital municipal','Villa Victoria, Estado de México','Villa Victoria','https://maps.app.goo.gl/UAULPWLWYjAu9uEB7')">1. Hospital Municipal Guadalupe Victoria Bicentenario</button>
+<button type="button" onclick="prefillCenter('Centro Médico Villa Victoria','Centro médico','Villa Victoria, Estado de México','Villa Victoria','https://maps.app.goo.gl/iKxSnxAX8yTWvyJs6')">2. Centro Médico Villa Victoria</button>
+<button type="button" onclick="prefillCenter('Centro de Salud Rural Las Peñas','Centro de salud rural','Las Peñas, Villa Victoria, Estado de México','Villa Victoria','https://maps.app.goo.gl/hrjTeVvcMPjjgBBf6')">3. Centro de Salud Rural Las Peñas</button>
+<button type="button" onclick="prefillCenter('IMSS Bienestar - Centro de Salud Los Cedros','Centro de salud · IMSS-Bienestar','Los Cedros, Villa Victoria, Estado de México','Villa Victoria','https://maps.app.goo.gl/wc36eJV4cJmo1fQC8')">4. IMSS Bienestar - Centro de Salud Los Cedros</button>
+<button type="button" onclick="prefillCenter('Curie Laboratorios Sucursal Villa Victoria','Laboratorio clínico','Villa Victoria, Estado de México','Villa Victoria','https://maps.app.goo.gl/yUbBckuqv2doXUUD7')">5. Curie Laboratorios Sucursal Villa Victoria</button>
+</div></div><div class="content-panel"><h2>Directorio registrado</h2><div id="centerAdminList" class="admin-list">Conecta Supabase para consultar registros.</div></div></section>
+
+      <section class="view" id="view-manageStats"><div class="page-heading"><span class="eyebrow">ADMINISTRACIÓN · DATOS</span><h1>Gestionar estadísticas</h1><p>Registra indicadores con año, territorio, unidad de medida y fuente verificable.</p></div><div class="content-panel"><form id="statsForm" onsubmit="saveStatistic(event)"><input type="hidden" id="statEditId" value=""><div class="form-three"><div><label>Año</label><input id="statYear" type="number" min="1900" max="2100" required></div><div><label>Territorio</label><input id="statTerritory" required value="Villa Victoria"></div><div><label>Indicador</label><input id="statIndicator" required placeholder="Nacimientos adolescentes"></div></div><div class="form-three"><div><label>Valor</label><input id="statValue" type="number" step="any" required></div><div><label>Unidad</label><select id="statUnit"><option>Número de registros</option><option>Porcentaje</option><option>Tasa por 1,000</option><option>Personas</option><option>Otro</option></select></div><div><label>Grupo de edad (opcional)</label><input id="statAge" placeholder="10 a 19 años"></div></div><label>Fuente</label><input id="statSource" required placeholder="información estadística municipal con base en instituciones estadísticas..."><label>Enlace de la fuente</label><input id="statUrl" type="url"><label>Notas metodológicas / limitaciones</label><textarea id="statNotes" rows="3"></textarea><button class="btn-main">Guardar indicador <i class="bi bi-database-add"></i></button><button type="button" id="statCancelEdit" class="btn-outline hidden" onclick="cancelRecordEdit('local_statistics')">Cancelar edición</button><p id="statMessage" class="form-message"></p></form></div><div class="content-panel"><h2>Indicadores registrados</h2><div id="statsAdminList" class="admin-list">Conecta Supabase para consultar registros.</div></div></section>
+
+      <section class="view" id="view-manageUsers">
+        <div class="page-heading"><span class="eyebrow">ADMINISTRACIÓN · CUENTAS</span><h1>Usuarios y cuentas</h1><p>Consulta los perfiles registrados, corrige datos de perfil y elimina cuentas de usuario cuando exista una solicitud válida. La cuenta administradora queda protegida.</p></div>
+        <div class="content-panel"><div class="toolbar"><input id="adminUserSearch" type="search" placeholder="Buscar por nombre o correo" oninput="filterAdminUsers()"><button class="btn-outline" onclick="loadAdminUsers()"><i class="bi bi-arrow-clockwise"></i> Actualizar</button></div><div id="adminUsersList" class="admin-list">Conecta Supabase para consultar los perfiles.</div><p id="adminUsersMessage" class="form-message" role="status"></p></div>
+      </section>
+      <section class="view" id="view-manageAudit">
+        <div class="page-heading"><span class="eyebrow">ADMINISTRACIÓN · SEGURIDAD</span><h1>Registro de actividad</h1><p>Historial de operaciones sobre contenidos, centros, estadísticas, recursos y perfiles. Los registros son de solo lectura para el administrador.</p></div>
+        <div class="content-panel"><div class="toolbar"><select id="auditTableFilter" onchange="loadAdminAudit()"><option value="">Todas las áreas</option><option value="educational_contents">Contenidos</option><option value="health_centers">Centros de salud</option><option value="local_statistics">Estadísticas</option><option value="library_resources">Recursos</option><option value="profiles">Perfiles</option></select><button class="btn-outline" onclick="loadAdminAudit()"><i class="bi bi-arrow-clockwise"></i> Actualizar</button></div><div id="adminAuditList" class="admin-list">Aplica la migración 3.7 para habilitar el historial.</div></div>
+      </section>
+      <section class="view" id="view-manageInbox"><div class="page-heading"><span class="eyebrow">ADMINISTRACIÓN · ORIENTACIÓN</span><h1>Bandeja de preguntas anónimas</h1><p>Esta bandeja conserva únicamente preguntas enviadas con el formulario anterior. Las nuevas conversaciones con IA no se guardan ni aparecen aquí.</p></div><div class="content-panel"><div class="toolbar"><select id="inboxFilter" onchange="loadInbox()"><option value="">Todos los estados</option><option value="new">Nuevos</option><option value="reviewing">En revisión</option><option value="closed">Cerrados</option></select><button class="btn-outline" onclick="loadInbox()"><i class="bi bi-arrow-clockwise"></i> Actualizar</button></div><div id="inboxList" class="admin-list">Conecta Supabase para consultar mensajes.</div></div></section>
+      <section class="view" id="view-manageSurveys"><div class="page-heading"><span class="eyebrow">ADMINISTRACIÓN · PARTICIPACIÓN</span><h1>Respuestas de encuestas</h1><p>Consulta las respuestas anónimas para identificar los temas que requieren mayor atención educativa.</p></div><div class="content-panel"><div class="toolbar"><button class="btn-outline" onclick="loadSurveyResults()"><i class="bi bi-arrow-clockwise"></i> Actualizar respuestas</button><button class="btn-main" onclick="exportSurveyResults()"><i class="bi bi-download"></i> Exportar CSV</button></div><div id="surveyResults" class="admin-list">Conecta Supabase para consultar respuestas.</div></div></section>
+    </div>
+    <footer class="window-footer"><button onclick="goBack()" class="footer-back"><i class="bi bi-arrow-left"></i> Regresar</button><span id="viewCounter">EducSex · Panel</span><button onclick="showView('home')" class="footer-home">Ir al inicio <i class="bi bi-house"></i></button></footer>
+  </main>
+</div>
+  <div id="siteEditToolbar" class="site-edit-toolbar hidden" role="region" aria-label="Herramientas de edición de página">
+    <div><i class="bi bi-pencil-square"></i><span><b>Modo edición activo</b><small>Selecciona y modifica los textos de esta sección.</small></span></div>
+    <button class="btn-main" onclick="saveSiteTextChanges()"><i class="bi bi-cloud-check"></i> Guardar cambios</button>
+    <button class="btn-outline" onclick="restoreSiteTextChanges()"><i class="bi bi-arrow-counterclockwise"></i> Deshacer cambios</button>
+    <button class="btn-ghost" onclick="exitSiteEditMode()"><i class="bi bi-x-lg"></i> Salir</button>
+  </div>
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/app.js"></script>
+</body></html>

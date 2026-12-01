@@ -1,0 +1,12 @@
+{
+  "name": "educsex-villa-victoria-pro",
+  "version": "3.7.0",
+  "private": true,
+  "description": "EducSex Villa Victoria PRO con panel administrativo ampliado, auditoría y gestión de cuentas",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
